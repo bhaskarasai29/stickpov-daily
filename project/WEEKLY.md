@@ -21,6 +21,8 @@ Goal: a **new reel every single day**. Make the reels for the coming **Saturday 
 - Length 15–30 s (30 is fine when the story needs it). Something new on screen every 1.5–2 s: a bubble, banner, pop, cut, zoom or reaction.
 - Upbeat music the whole way (`pop_groove` / `groove` in synth.py), SFX on every action (pops, whooshes, boings, thuds, record scratches), camera shake or zoom punch on each punchline.
 - Big exaggerated faces and reactions, fast walks, bright colors; escalate the joke 2–3 times, then land a twist in the last 3 s before a short (≤3 s) end card.
+- Emotion roller-coaster in EVERY reel (owner's rule: no reel may feel flat): at least 3–4 clearly different emotions, e.g. happy/excited → shock → angry (steam, red flash, shouting) → crying/despair → funny twist or sweet relief. Show each with big face changes (`joy`, `shock`, `angry`, `cry`, `tired`, `smirk`...), a music/color shift and a matching SFX. Plan the emotion beats before writing lines.
+- Profile grid must look fun at a glance: every cover (thumb_offset) shows a big expressive face plus a readable bubble/banner, and consecutive reels use different dominant colors/sets so the grid never looks repetitive.
 - Relatable first: everyday Indian office/family/friends moments people instantly tag friends in.
 - Cover frame: pick the funniest, most readable frame and pass its time as `thumb_offset` (milliseconds) in the post params.
 - Dead-air check: `python3 reel/qa_dead.py <video>` must report liveliness 100% (no stretch ≥1.5 s where nothing changes). Fix any dead stretch with motion/gags, e.g. with `reel/punch.py` overlays (see punch1/5/6/8.py).
