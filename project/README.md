@@ -38,7 +38,7 @@ Other queued ideas: rm -rf in prod (junior), client "small change", amma and the
 - Instagram @stickpov.daily is connected through the Windsor.ai for Social Media connector (connector `instagram`, account `17841415191097785`, action `create_video_post`, then `create_comment` for the question).
 - Instagram needs a public video URL: videos are pushed to the public GitHub repo `kudipudirk/stickpov-reels` (`reels/YYYYMMDD-name.mp4`) and served via jsDelivr pinned to the commit (`https://cdn.jsdelivr.net/gh/kudipudirk/stickpov-reels@<sha>/reels/<file>`), with raw.githubusercontent.com as fallback.
 - Each post is a one-time scheduled task at 7:30 PM IST. Comments can't be pinned by API: the owner pins them.
-- Posted: Day0 (Nov 28, 12:13 PM). Scheduled: Day2 Nov 28, Tech1 Nov 29, Tech2 Nov 30, Fam1 Dec 1 (7:30 PM), Day1 Fri Dec 4 at 6:59 PM.
+- Posted: Day0 (Nov 28, 12:13 PM). Scheduled (7:30 PM IST unless noted): Day2 Nov 28, Tech1 Nov 29, Tech2 Nov 30, Fam1 Dec 1, Fr1 Dec 2, Off3 Dec 3, Day1 Fri Dec 4 at 6:59 PM. Weekly batch (Thursdays 9:32 AM IST) covers Dec 5 onward.
 
 ## Style guide
 - 720×1280, 30 fps, H.264 CRF 18 + AAC 192k, 17–26 s
