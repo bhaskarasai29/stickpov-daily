@@ -1,0 +1,7 @@
+d1|1.0|dev|Final fix. Pushing to prod!
+d2|1.0|dev|Nailed it!
+m1|0.9|mgr|Production is down!
+d3|0.95|dev|But... it works on my machine!
+m2|0.9|mgr|Then we'll ship your machine!
+d4|1.4|dev|Nooo!
+n1|1.05|nar|And that's how Docker was born.

@@ -1,0 +1,7 @@
+g1|0.95|unc|dʒˈʌst kˈeɪm tə sˈeɪ hˈaɪ! aɪ ɔːlɹˈɛdi ˈeɪt!
+g2|0.95|amma|ˈaɪjoʊ! æt lˈiːst hæv sʌm tˈiː!
+g3|1.0|unc|ˌoʊkˈeɪ, ˌoʊkˈeɪ... dʒˈʌst wˈʌn.
+g4|0.95|dev|ˈʌŋkəl... ðæt wʌz mˈaɪ səmˈoʊsə!
+g5|0.95|unc|ˈɛni bɪɹjˈɑːni lˈɛft?
+g6|0.95|amma|ʌv kˈoːɹs! sˈɪt, sˈɪt!
+g7|1.0|nar|ˈɛvɹi ˈɪndiən ɡˈɛst ˈɛvɚ. tˈæɡ ðæt ˈʌŋkəl!

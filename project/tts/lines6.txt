@@ -1,0 +1,7 @@
+g1|0.95|unc|Just came to say hi! I already ate!
+g2|0.95|amma|Aiyo! At least have some tea!
+g3|1.0|unc|Okay, okay... just one.
+g4|0.95|dev|Uncle... that was my samosa!
+g5|0.95|unc|Any biryani left?
+g6|0.95|amma|Of course! Sit, sit!
+g7|1.0|nar|Every Indian guest ever. Tag that uncle!

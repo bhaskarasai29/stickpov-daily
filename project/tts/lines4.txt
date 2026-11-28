@@ -1,0 +1,8 @@
+t1|1.0|dev|Terraform apply.
+t2|0.95|db|Relax. I've got the lock!
+t3|0.95|dev|Wait... Dynamo D B locking is deprecated?
+t4|0.9|s3|Hi! I can lock the state myself now!
+t5|1.0|dev|Just one line. Use lock file, equals true.
+t6|1.15|db|So... you don't need me anymore?
+t7|0.95|dev|Bye bye, extra table!
+t8|1.0|nar|Next reel: A W S on your laptop... for free? Stay tuned!

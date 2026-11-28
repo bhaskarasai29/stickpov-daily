@@ -1,0 +1,9 @@
+f1|0.95|fr|bɹˈoʊ! fˈaɪv mˈɪnɪts! lˈiːvɪŋ nˈaʊ!
+f2|0.95|dev|ðə ʃˈoʊ stˈɑːɹts ɪn tˈɛn mˈɪnɪts!
+f3|1.0|nar|mˈiːnwaɪl...
+f4|0.95|fr|ˈɑːlmoʊst ðˈɛɹ, bɹˈoʊ!
+f5|0.95|dev|wˈɛɹ ɑːɹ juː?!
+f6|0.95|fr|dʒˈʌst tˈuː mˈɪnɪts! stˈʌk ɪn tɹˈæfɪk!
+f7|0.95|fr|ɹᵻtʃˈt! wˈɛɹz ðə pˈɑːpkɔːɹn?
+f8|1.1|dev|ðə mˈuːvi ˈɛndᵻd.
+f9|1.0|nar|ˈɛvɹi fɹˈɛnd ɡɹˈuːp hæz ðɪs wˈʌn ɡˈaɪ. tˈæɡ hˈɪm!

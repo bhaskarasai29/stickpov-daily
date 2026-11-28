@@ -1,0 +1,9 @@
+I'm continuing my Instagram stick-figure comedy reels project from another chat. The zip I uploaded (stickpov_handoff.zip) has everything: README.md (page identity, style guide, reels done, next planned reel), the Python/cairo render scripts, the numpy audio scripts, the Piper voice lines and the finished videos.
+
+Please:
+1. Unzip it, read README.md fully, and run setup.sh.
+2. Keep the exact same characters, office set, caption style, speech bubbles, voices (Piper en-us-ryan-high with the pitch settings in the README), synthesized music and the @stickpov.daily watermark.
+3. Make reels one at a time when I ask. Fact-check every tech reel against the latest official docs before making it.
+4. Talk to me in Tenglish (Telugu + English mix). Keep the videos in English.
+
+Next reel: the AWS Emulator tech reel ("AWS on your laptop... for FREE?"), which the Terraform reel's end card already teased.

@@ -1,0 +1,9 @@
+f1|0.95|fr|Bro! Five minutes! Leaving now!
+f2|0.95|dev|The show starts in ten minutes!
+f3|1.0|nar|Meanwhile...
+f4|0.95|fr|Almost there, bro!
+f5|0.95|dev|Where are you?!
+f6|0.95|fr|Just two minutes! Stuck in traffic!
+f7|0.95|fr|Reached! Where's the popcorn?
+f8|1.1|dev|The movie ended.
+f9|1.0|nar|Every friend group has this one guy. Tag him!

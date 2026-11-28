@@ -1,0 +1,91 @@
+# Stick POV: Instagram reels handoff
+
+Handoff doc for continuing the daily stick-figure comedy reels in a new chat.
+
+## Page identity
+- Planned handle: **@stickpov.daily** (not confirmed as available yet; if the handle changes, update `reel/watermark.png` and the end cards in `render3.py` / `render4.py`)
+- Name field: `Stick POV | Daily Relatable Memes`
+- Bio:
+  ```
+  POV: it's literally your life 💀
+  Office • Family • Friends • Tech
+  New stick figure reel every day 🎬
+  Tag someone who needs to see this 👇
+  ```
+- Profile pic: `docs/profile_pic.png`
+- Content mix per week: Office/IT ×2, Family ×2, Friends/college ×2, Trending ×1, plus 1–2 DevOps/tech-update reels in "comedy + real update" format
+- Language: English voice and text in the videos. The owner talks in Telugu/English (Tenglish).
+- Workflow: make one reel at a time, on request (no bulk batches). Fact-check every tech reel against the latest official docs before building it.
+
+## Reels done (in `videos/`)
+| File | Story | Status |
+|---|---|---|
+| Day0_Intro_StickPOV.mp4 | Stage intro: mic screech, "Welcome to Stick POV", office/family cards, mom's chappal hits him, follow button runs away | Ready, post first |
+| Day1_Friday_659PM.mp4 | 6:59 → 7:00 PM, happy to leave, "Manager calling", "Yes sir...", night, crying | Ready |
+| Day2_Works_On_My_Machine_wm.mp4 | Deploy → PROD DOWN → manager: "Then we'll ship your machine" → "And that's how Docker was born 🐳" | Ready |
+| Tech1_Terraform_DynamoDB_Farewell.mp4 | DynamoDB lock character retired, S3 bucket uses `.tflock`, code card `use_lockfile = true` (Terraform 1.11+ GA), teaser for the next reel | Ready |
+| Tech2_AWS_Emulator_voice.mp4 | $847 AWS bill → manager "Finance is crying" → AWS Emulator card (free, open source, Rust, Nov 2026) → terminal `aws-emulator` + `AWS_ENDPOINT_URL=https://127.0.0.1:9297` + `aws s3 mb` → S3 pops out of laptop, DynamoDB back from retirement → HEADS UP: no IAM policy checks, not for security testing → "Test local. Deploy real." | **Ready, with voice (30.5 s)**. Timeline retimed around the real voice lengths via `WARP` in render5/audio5. `Tech2_AWS_Emulator.mp4` = old silent cut |
+| Fam1_Guest_Already_Ate.mp4 | Doorbell → uncle "I already ate!" → amma "At least have some tea!" → 5 plates pile up → "Okay okay, just one" → 30 MINUTES LATER (clock spins, uncle's belly grows) → son: "that was MY samosa!" → "Any biryani left?" → amma brings a biryani pot → "Every Indian guest ever" | Ready (22 s). New characters: amma (pink saree + purple pallu, bun with jasmine, bindi), uncle (white kurta, gray sides, gray mustache, belly) |
+| Fr1_Five_Mins_Away.mp4 | Cinema at 6:20 PM, show 6:30 → friend's phone notifications ("5 mins! Leaving now", "Almost there", "Stuck in traffic") → MEANWHILE insets: still in bed, then in the shower → SHOW STARTED → 1 HOUR LATER: hero on a bench with cobwebs + spider → friend arrives "Where's the popcorn?" → "The movie ended." | Ready (22 s). New character: friend Rahul (orange hoodie, red cap via `draw_cap`) |
+| Off3_Standup_2_Mins.mp4 | Manager claps "Quick standup, just 2 minutes!" → dev "fixed the bug" → "next quarter" chart easel → 45 MINUTES LATER (clock 10:00→10:45, buzzword bubbles) → colleague asleep on the floor → "Let's take the rest offline!" → dev collapses "We stood for 45 minutes..." | Ready (19.6 s). New character: colleague (teal, bun, no bindi). Floor-sitting legs: `draw_floor_legs` in render8 |
+
+**(Done in Tech2)** the Tech1 end card teased *"NEXT REEL: AWS on your laptop... for FREE? 🤯"*, so the next tech reel must cover the **AWS Emulator** (free, open-source local AWS emulator written in Rust, announced Nov 2026). Re-verify the facts before building it.
+
+Used ideas: guest already ate, 5 mins away, standup 2 mins (don't repeat).
+Other queued ideas: rm -rf in prod (junior), client "small change", amma and the remote, relatives asking salary, saree shop "5 mins", dad finds the report card.
+
+## Posting (automatic)
+- Instagram @stickpov.daily is connected through the Windsor.ai for Social Media connector (connector `instagram`, account `17841415191097785`, action `create_video_post`, then `create_comment` for the question).
+- Instagram needs a public video URL: videos are pushed to the public GitHub repo `kudipudirk/stickpov-reels` (`reels/YYYYMMDD-name.mp4`) and served via jsDelivr pinned to the commit (`https://cdn.jsdelivr.net/gh/kudipudirk/stickpov-reels@<sha>/reels/<file>`), with raw.githubusercontent.com as fallback.
+- Each post is a one-time scheduled task at 7:30 PM IST. Comments can't be pinned by API: the owner pins them.
+- Posted: Day0 (Nov 28, 12:13 PM). Scheduled: Day2 Nov 28, Tech1 Nov 29, Tech2 Nov 30, Fam1 Dec 1 (7:30 PM), Day1 Fri Dec 4 at 6:59 PM.
+
+## Style guide
+- 720×1280, 30 fps, H.264 CRF 18 + AAC 192k, 17–26 s
+- Characters: gray round-head stick figure (outline 6px, body #B8B8B8, blue tie). Manager: bald, glasses, mustache, dark suit, red tie. Tech characters: DynamoDB (blue cylinder), S3 (green bucket).
+- Office set: striped blue wall, window, "NO DEPLOY ON FRIDAY" poster, wall status board (clock or PROD UP/DOWN), wooden desk, laptop with a `</>` sticker, chair
+- White rounded caption box at the top with `POV: ...` + emoji. Speech bubbles repeat every voice line (many people watch muted).
+- Banners: green for good news, red for bad news. Dark end card with a CTA.
+- Watermark: `reel/watermark.png` overlaid at x=18,y=640, or at 267,166 under the caption when the middle is busy
+- Voice: Piper `en-us-ryan-high`. Dev voice: `asetrate=22050*1.2,aresample=44100,atempo=1/1.12`. Manager: `asetrate=22050*0.84,aresample=44100,atempo=1.1`. DynamoDB: `*0.9, atempo=1.05`. S3: `*1.42, atempo=1/1.25`. Narrator: unchanged. Uncle: `*0.78, atempo=1.15`. Amma: `*1.34, atempo=1/1.2`. Friend (Rahul): `*1.08, atempo=1/1.02`. Then trim silence, highpass, compress.
+- Music and SFX are synthesized in numpy (no copyrighted audio). Background is ducked under the voice.
+
+## Voice without the piper package (pip blocked)
+If `pip install piper-tts` is refused but onnxruntime exists, use `tts/piper_ort.py`: it runs the Ryan .onnx directly from hand-written espeak-style IPA (no espeak needed).
+```
+python3 piper_ort.py en-us-ryan-high.onnx 0.95 raw_a1.wav "maɪ tˈɛst ɛnvˈaɪɹənmənt kˈɑːsts mˈoːɹ ðɐn maɪ ɹˈɛnt!"
+```
+Phonemes for Tech2 are in `tts/lines5_ipa.txt`. Verified against real-Piper lines t7/m2: same voice, durations within ~7%. Always pass `-nostdin` to ffmpeg inside `while read` loops. Piper takes vary in length per run, so measure the WAVs and fit the timeline to them.
+
+## Code layout
+- `reel/render.py`: shared drawing library (character, faces, expressions, helpers) + Day 1 timeline
+- `reel/render2.py`: Day 2 (office room v2, desk, bubbles, banners)
+- `reel/render3.py`: intro (stage set)
+- `reel/render4.py`: Terraform tech reel (DynamoDB/S3 characters, code card, end card with teaser)
+- `reel/render5.py`: AWS Emulator tech reel (manager + DynamoDB + S3, news card, terminal card, warning pill)
+- `reel/render6.py`: Guest reel (living room set: door, sofa, teapoy, wall clock; food drawings; amma + uncle). `draw_char` options added: `tie=None`, `saree`, `hair="bun"`, `bindi`, `kurta`, `belly`, `side_hair`, `mustache_color`, exprs `chew`/`content` (old reels render pixel-identical)
+- `reel/cairo.py`: small ctypes wrapper over system libcairo that replaces pycairo (it sits next to the scripts, so it is always the one imported). Output is pixel-identical to pycairo; delete it to go back to real pycairo
+- `reel/audioN.py`: soundtrack for each reel (reads voice WAVs from `../tts/`)
+- `reel/synth.py`: shared synth helpers (tabla groove, pop_groove, buzz, whoosh, boom, steps, mixdown). New reels: `os.environ['SYNTH_DUR']=...` then `from synth import *` (see audio7/audio8)
+- `reel/render7.py` (friends/cinema set, notifications, MEANWHILE insets), `reel/render8.py` (office standup)
+- `tts/linesN.txt`: voice lines (`name|length_scale|voice|text`) and the generated WAVs
+
+## How to build a reel
+```
+bash setup.sh
+cd reel
+python3 render4.py stills 3.5 9.0 15.0
+python3 audio4.py
+python3 render4.py video4_tmp.mp4
+ffmpeg -y -i video4_tmp.mp4 -i audio4.wav -i watermark.png -filter_complex "[0:v][2:v]overlay=267:166" -map 1:a -c:v libx264 -crf 18 -preset veryfast -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart out.mp4
+```
+Generate a voice line:
+```
+cd tts
+echo "Hello!" | python3 -m piper -m en-us-ryan-high.onnx --length-scale 1.0 -f raw_x.wav
+ffmpeg -y -i raw_x.wav -af "asetrate=22050*1.2,aresample=44100,atempo=1/1.12,silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,highpass=f=90,acompressor" -ac 1 -ar 44100 x.wav
+```
+For a new reel, copy `render4.py` (or `render2.py`) into `render5.py` and write new `state()` timelines, then add `audio5.py` and `lines5.txt`. Check stills on a contact sheet before running the full render.
+
+## Captions posted / planned
+Caption + 10–15 hashtags per reel, always including `#stickpov`. Best posting time: 7–9 PM IST. Pin a question as the first comment.

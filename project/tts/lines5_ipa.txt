@@ -1,0 +1,8 @@
+a1|0.95|dev|maɪ tˈɛst ɛnvˈaɪɹənmənt kˈɑːsts mˈoːɹ ðɐn maɪ ɹˈɛnt!
+a2|0.9|mgr|tˈɛstɪŋ ˌɑːn ˈeɪ dˈʌbəljˌuː ˈɛs ɐɡˈɛn? fˈaɪnæns ɪz kɹˈaɪɪŋ!
+a3|0.9|nar|mˈiːt ˈeɪ dˈʌbəljˌuː ˈɛs ˈɛmjʊlˌeɪɾɚ! fɹˈiː, ˈoʊpən sˈoːɹs, bˈɪlt ɪn ɹˈʌst.
+a4|0.9|mgr|fɹˈiː? jˈuːz ɪt. nˈaʊ!
+a5|0.9|s3|sˈeɪm sˈiː ˈɛl ˈaɪ. zˈɪɹoʊ klˈaʊd bˈɪl!
+a6|0.95|db|ˈaʊɾəv ɹᵻtˈaɪɚmənt... ɹˈʌnɪŋ lˈoʊkəli!
+a7|0.95|dev|wˈeɪt... ɪt dˈʌzənt tʃˈɛk ˈaɪ ˈeɪ ˈɛm pˈɑːləsiz?
+a8|1.0|nar|tˈɛst lˈoʊkəl. dᵻplˈɔɪ ɹˈiːl. fˈɑːloʊ fɚ mˈoːɹ!

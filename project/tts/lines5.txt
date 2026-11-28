@@ -1,0 +1,8 @@
+a1|0.95|dev|My test environment costs more than my rent!
+a2|0.9|mgr|Testing on A W S again? Finance is crying!
+a3|0.9|nar|Meet A W S Emulator! Free, open source, built in Rust.
+a4|0.9|mgr|Free? Use it. Now!
+a5|0.9|s3|Same C L I. Zero cloud bill!
+a6|0.95|db|Out of retirement... running locally!
+a7|0.95|dev|Wait... it doesn't check I A M policies?
+a8|1.0|nar|Test local. Deploy real. Follow for more!
