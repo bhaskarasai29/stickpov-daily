@@ -14,7 +14,8 @@ Handoff doc for continuing the daily stick-figure comedy reels in a new chat.
   ```
 - Profile pic: `docs/profile_pic.png`
 - Content mix per week: Office/IT ×2, Family ×2, Friends/college ×2, Trending ×1, plus 1–2 DevOps/tech-update reels in "comedy + real update" format
-- Language: English voice and text in the videos. The owner talks in Telugu/English (Tenglish).
+- Language: English voice and text in the videos, plus one **Godavari special** per week in East Godavari Telugu slang (Telugu text via `reel/telugu.py`, no TTS voice). The owner talks in Telugu/English (Tenglish).
+- Cadence: a new reel every day, energetic comedy (see Energy rules in WEEKLY.md).
 - Workflow: make one reel at a time, on request (no bulk batches). Fact-check every tech reel against the latest official docs before building it.
 
 ## Reels done (in `videos/`)
@@ -66,6 +67,7 @@ Phonemes for Tech2 are in `tts/lines5_ipa.txt`. Verified against real-Piper line
 - `reel/render6.py`: Guest reel (living room set: door, sofa, teapoy, wall clock; food drawings; amma + uncle). `draw_char` options added: `tie=None`, `saree`, `hair="bun"`, `bindi`, `kurta`, `belly`, `side_hair`, `mustache_color`, exprs `chew`/`content` (old reels render pixel-identical)
 - `reel/cairo.py`: small ctypes wrapper over system libcairo that replaces pycairo (it sits next to the scripts, so it is always the one imported). Output is pixel-identical to pycairo; delete it to go back to real pycairo
 - `reel/audioN.py`: soundtrack for each reel (reads voice WAVs from `../tts/`)
+- `reel/telugu.py`: Telugu text (`te_text`, `te_width`, `te_bubble`) rendered with PIL+raqm, font `fonts/NotoSansTelugu-Bold.ttf` (OFL)
 - `reel/synth.py`: shared synth helpers (tabla groove, pop_groove, buzz, whoosh, boom, steps, mixdown). New reels: `os.environ['SYNTH_DUR']=...` then `from synth import *` (see audio7/audio8)
 - `reel/render7.py` (friends/cinema set, notifications, MEANWHILE insets), `reel/render8.py` (office standup)
 - `tts/linesN.txt`: voice lines (`name|length_scale|voice|text`) and the generated WAVs
