@@ -42,7 +42,7 @@ Other queued ideas: rm -rf in prod (junior), client "small change", amma and the
 - Posted: Day0 (Nov 28, 12:13 PM). Scheduled (7:30 PM IST unless noted): Day2 Nov 28, Tech1 Nov 29, Tech2 Nov 30, Fam1 Dec 1, Fr1 Dec 2, Off3 Dec 3, Day1 Fri Dec 4 at 6:59 PM. Weekly batch (Thursdays 9:32 AM IST) covers Dec 5 onward.
 
 ## Style guide
-- 720×1280, 30 fps, H.264 CRF 18 + AAC 192k, 17–26 s
+- 720×1280, 30 fps, H.264 CRF 18 + AAC 192k, 15–30 s (energetic, see WEEKLY.md Energy rules)
 - Characters: gray round-head stick figure (outline 6px, body #B8B8B8, blue tie). Manager: bald, glasses, mustache, dark suit, red tie. Tech characters: DynamoDB (blue cylinder), S3 (green bucket).
 - Office set: striped blue wall, window, "NO DEPLOY ON FRIDAY" poster, wall status board (clock or PROD UP/DOWN), wooden desk, laptop with a `</>` sticker, chair
 - White rounded caption box at the top with `POV: ...` + emoji. Speech bubbles repeat every voice line (many people watch muted).

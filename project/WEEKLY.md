@@ -16,11 +16,14 @@ Goal: a **new reel every single day**. Make the reels for the coming **Saturday 
 - Take ideas from the queue in README and add fresh ones. Never repeat a "Used ideas" entry.
 - Tech reel: search the web for a real DevOps/cloud update from the last couple of weeks and verify every fact against the official docs or announcement before building. Put only verified facts on screen and in the caption.
 
-## Energy rules (owner wants energetic comedy, every reel)
-- Hook in the first second: caption + a sound hit + motion. No slow intros.
-- Target 15–22 s (max 26). Something new on screen every 1.5–2 s: a bubble, banner, pop, cut or reaction.
-- Upbeat music the whole way (`pop_groove` / `groove` in synth.py), SFX on every action (pops, whooshes, boings, thuds), camera shake or zoom punch on each punchline.
-- Big exaggerated faces and reactions, fast walks; the twist lands in the last 3 s before a short (≤3 s) end card.
+## Energy rules (owner: videos must be crazy good and attractive, "picheki povali")
+- Hook in the first second: caption + a sound hit + motion. No slow intros. The first frame must already be funny or intriguing.
+- Length 15–30 s (30 is fine when the story needs it). Something new on screen every 1.5–2 s: a bubble, banner, pop, cut, zoom or reaction.
+- Upbeat music the whole way (`pop_groove` / `groove` in synth.py), SFX on every action (pops, whooshes, boings, thuds, record scratches), camera shake or zoom punch on each punchline.
+- Big exaggerated faces and reactions, fast walks, bright colors; escalate the joke 2–3 times, then land a twist in the last 3 s before a short (≤3 s) end card.
+- Relatable first: everyday Indian office/family/friends moments people instantly tag friends in.
+- Cover frame: pick the funniest, most readable frame and pass its time as `thumb_offset` (milliseconds) in the post params.
+- Quality gate before sending previews: watch the contact sheet + a few frames of every reel and score it honestly (hook, pace, punchline, polish). Rework anything that feels slow or flat; don't send a reel you wouldn't share yourself.
 
 ## Godavari special (1 reel per week)
 - East Godavari Telugu slang (Godavari yaasa), in Telugu script on screen: use `reel/telugu.py` (`te_bubble`, `te_text`; font in `fonts/`). Cairo's own text can't shape Telugu, so never use `text()` for Telugu.
@@ -33,7 +36,7 @@ Goal: a **new reel every single day**. Make the reels for the coming **Saturday 
 - Follow "How to build a reel" in README. New reel = new `reel/renderN.py` + `reel/audioN.py` (use `synth.py`) + `tts/linesN.txt` and `tts/linesN_ipa.txt`.
 - Voices: write espeak-style IPA by hand and run `tts/piper_ort.py`; apply the voice's ffmpeg settings from README, always with `ffmpeg -nostdin` inside loops. Measure the WAV lengths and fit the timeline to them.
 - Check stills on a contact sheet before the full render; check a few frames of the final MP4.
-- 720×1280, 30 fps, 17–26 s, watermark overlay at 267:166, CRF 18, AAC 192k.
+- 720×1280, 30 fps, 15–30 s, watermark overlay at 267:166, CRF 18, AAC 192k.
 - Output: `reels/YYYYMMDD-<slug>.mp4` (date = planned post date).
 
 ## 5. Get approval
@@ -53,6 +56,7 @@ Steps:
 {
  "video_url": "https://cdn.jsdelivr.net/gh/kudipudirk/stickpov-reels@<sha>/reels/<file>.mp4",
  "caption": "<caption with hashtags>",
+ "thumb_offset": <cover frame in ms>,
  "share_to_feed": true
 }
 3. If step 2 fails because Instagram could not fetch or process the video (download/format/media error), retry ONCE with video_url set to https://raw.githubusercontent.com/kudipudirk/stickpov-reels/<sha>/reels/<file>.mp4. If that also fails, or it fails for any other reason (auth, permissions, rate limit), do not retry further: report the exact error to the owner and stop.
