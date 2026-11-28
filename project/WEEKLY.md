@@ -1,6 +1,6 @@
 # Weekly reel batch (runs every Thursday morning IST)
 
-Goal: a **new reel every single day**. Make the reels for the coming **Saturday → Friday** (7 days, exactly one per day, no gaps), get the owner's OK, then schedule them on Instagram. Nothing gets posted without the owner's approval. Talk to the owner in Tenglish (Telugu + English mix); videos stay in English.
+Goal: a **new reel every single day**. Make the reels for the coming **Saturday → Friday** (7 days, exactly one per day, no gaps), get the owner's OK, then schedule them on Instagram. Nothing gets posted without the owner's approval. Talk to the owner in Tenglish (Telugu + English mix); videos stay in English, except the weekly Godavari special (Telugu text).
 
 ## 1. Setup
 1. Attach the repo with `add_repo` (owner `kudipudirk`, repo `stickpov-reels`, access `push`), then clone it to `/home/claude/stickpov-reels` as the tool result says.
