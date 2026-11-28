@@ -79,8 +79,10 @@ def mgr_state(t):
         if t < 1.8:
             cl = abs(math.sin(t * 14)) * 30
             hl = (x + 20 - cl, hy + 120); hr = (x + 40 + cl, hy + 120)
-        else:
-            hr = (x + 120, hy + 10)
+        else:                                       # excited: wags his "2 minutes" fingers and bounces
+            s["hy"] = STAND_Y - abs(math.sin(t * 8)) * 10; hy = s["hy"]
+            hr = (x + 120 + 16 * math.sin(t * 11), hy + 10 + 10 * math.sin(t * 22))
+            hl = (x - 62, hy + 200)
     elif t < T_CHART - 0.4:
         s["expr"] = "smirk"; s["look"] = (14, 0)
     elif t < T_FF0:                                 # points at the chart
@@ -103,7 +105,8 @@ def dev_state(t):
     if t < 1.3:
         s["expr"] = "innocent"; s["look"] = (-14, 0)
     elif t < 4.0:
-        s["expr"] = "smirk"; s["look"] = (-14, 0)
+        s["expr"] = "smirk"; s["look"] = (-14, 0); s["hy"] = STAND_Y + 6 * max(0, math.sin(t * 7)); hy = s["hy"]
+        hl = (x - 62, hy + 210); hr = (x + 62, hy + 210)
     elif t < 5.6:                                   # "yesterday I fixed the bug"
         s["expr"] = "grin"; s["look"] = (-12, 0)
         hr = (x + 110, hy + 30 + 10 * math.sin(t * 8))
@@ -131,6 +134,7 @@ def col_state(t):
     hl = (x - 62, hy + 210); hr = (x + 62, hy + 210)
     if t < 4.0:
         s["expr"] = "smirk"
+        if 1.8 <= t: s["hy"] = STAND_Y + 6 * max(0, math.sin(t * 7 + 1.2)); hy = s["hy"]
         hl = (x - 40, hy + 150); hr = (x + 40, hy + 150)            # holding a coffee mug
     elif t < T_FF0:
         s["expr"] = "innocent" if t < 7.0 else "worried"; s["look"] = (-14, 0)

@@ -23,6 +23,7 @@ Goal: a **new reel every single day**. Make the reels for the coming **Saturday 
 - Big exaggerated faces and reactions, fast walks, bright colors; escalate the joke 2–3 times, then land a twist in the last 3 s before a short (≤3 s) end card.
 - Relatable first: everyday Indian office/family/friends moments people instantly tag friends in.
 - Cover frame: pick the funniest, most readable frame and pass its time as `thumb_offset` (milliseconds) in the post params.
+- Dead-air check: `python3 reel/qa_dead.py <video>` must report liveliness 100% (no stretch ≥1.5 s where nothing changes). Fix any dead stretch with motion/gags, e.g. with `reel/punch.py` overlays (see punch1/5/6/8.py).
 - Quality gate before sending previews: watch the contact sheet + a few frames of every reel and score it honestly (hook, pace, punchline, polish). Rework anything that feels slow or flat; don't send a reel you wouldn't share yourself.
 
 ## Godavari special (1 reel per week)
