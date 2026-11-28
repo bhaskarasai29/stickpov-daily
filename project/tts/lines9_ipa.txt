@@ -1,0 +1,10 @@
+v1|0.95|dev|bˈeɪb, ɑːɹ juː oʊkˈeɪ?
+v2|1.0|gf|aɪm fˈaɪn.
+v3|0.95|dev|dˈɪd aɪ... dˈuː sˈʌmθɪŋ?
+v4|1.05|gf|nˈʌθɪŋ.
+v5|0.9|dev|ɪz ɪt bɪkˈʌz aɪ ɹᵻplˈaɪd dʒˈʌst kˈeɪ?
+v6|0.9|gf|ˈoʊ! sˈoʊ nˈaʊ juː ɹᵻmˈɛmbɚ!
+v7|0.9|dev|bɪɹjˈɑːni? ˈaɪs kɹˈiːm? bˈoʊθ?
+v8|1.1|gf|... bˈoʊθ.
+v9|0.95|gf|bˌʌt aɪm stˈɪl nˈɑːt fˈaɪn.
+v10|1.0|nar|ʃiːz nˈɛvɚ fˈaɪn. tˈæɡ jʊɹ pˈɑːɹtnɚ!

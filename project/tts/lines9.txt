@@ -1,0 +1,10 @@
+v1|0.95|dev|Babe, are you okay?
+v2|1.0|gf|I'm fine.
+v3|0.95|dev|Did I... do something?
+v4|1.05|gf|Nothing.
+v5|0.9|dev|Is it because I replied just "k"?
+v6|0.9|gf|Oh! So NOW you remember!
+v7|0.9|dev|Biryani? Ice cream? Both?
+v8|1.1|gf|...Both.
+v9|0.95|gf|But I'm still not fine.
+v10|1.0|nar|She's never fine. Tag your partner!

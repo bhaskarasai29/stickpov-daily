@@ -495,6 +495,12 @@ def draw_char(c, s, t):
         for i in range(6):
             a = math.pi * (0.95 + i * 0.15)
             c.arc(hcx + 40 + 36 * math.cos(a), hcy - 72 + 36 * math.sin(a), 6, 0, 2 * math.pi); c.fill()
+    elif s.get("hair") == "ponytail":
+        sw = 0.12 * math.sin(t * 3)
+        c.save(); c.translate(hcx + 78, hcy - 30); c.rotate(0.5 + sw)
+        c.move_to(0, -10); c.curve_to(40, 10, 46, 90, 14, 130); c.curve_to(0, 90, -20, 30, 0, -10); c.close_path()
+        fill_stroke(c, hexc(s.get("hair_color", "#3B2418")), 5); c.restore()
+        c.arc(hcx + 72, hcy - 44, 13, 0, 2 * math.pi); fill_stroke(c, hexc(s.get("scrunchie", "#FF4F8B")), 4)
     elif not s.get("bald"):
         limb(c, [(hcx - 6, hcy - 82), (hcx - 14, hcy - 104), (hcx - 2, hcy - 116)], 4)
         limb(c, [(hcx + 8, hcy - 83), (hcx + 10, hcy - 102)], 4)
@@ -509,6 +515,19 @@ def draw_char(c, s, t):
         c.move_to(hcx, hcy - 54); c.line_to(hcx, hcy - 86); c.stroke()
         c.restore()
         c.arc(hcx, hcy, 85, 0, 2 * math.pi); c.set_source_rgba(0, 0, 0, 1); c.set_line_width(6); c.stroke()
+    if s.get("hair") == "ponytail":   # hair cap with a side-swept fringe
+        c.save(); c.arc(hcx, hcy, 85, 0, 2 * math.pi); c.clip()
+        c.set_source_rgba(*hexc(s.get("hair_color", "#3B2418")))
+        c.move_to(hcx - 90, hcy + 10); c.curve_to(hcx - 80, hcy - 40, hcx - 40, hcy - 40, hcx - 10, hcy - 58)
+        c.curve_to(hcx + 30, hcy - 40, hcx + 60, hcy - 50, hcx + 90, hcy - 20)
+        c.line_to(hcx + 90, hcy - 100); c.line_to(hcx - 90, hcy - 100); c.close_path(); c.fill()
+        c.restore()
+        c.arc(hcx, hcy, 85, 0, 2 * math.pi); c.set_source_rgba(0, 0, 0, 1); c.set_line_width(6); c.stroke()
+        for side in (-1, 1):   # little earrings
+            c.arc(hcx + 84 * side, hcy + 22, 6, 0, 2 * math.pi); fill_stroke(c, hexc("#F2C14E"), 3)
+        if s.get("blush"):
+            c.set_source_rgba(1, 0.45, 0.55, 0.45 * s["blush"])
+            for side in (-1, 1): c.arc(hcx + 50 * side, hcy + 22, 14, 0, 2 * math.pi); c.fill()
     if s.get("bindi"):
         c.set_source_rgba(*hexc("#D62828")); c.arc(hcx, hcy - 44, 7, 0, 2 * math.pi); c.fill()
     if s.get("bald"):

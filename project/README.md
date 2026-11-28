@@ -32,7 +32,7 @@ Handoff doc for continuing the daily stick-figure comedy reels in a new chat.
 
 **(Done in Tech2)** the Tech1 end card teased *"NEXT REEL: AWS on your laptop... for FREE? 🤯"*, so the next tech reel must cover the **AWS Emulator** (free, open-source local AWS emulator written in Rust, announced Nov 2026). Re-verify the facts before building it.
 
-Used ideas: guest already ate, 5 mins away, standup 2 mins (don't repeat).
+Used ideas: guest already ate, 5 mins away, standup 2 mins, she says "I'm fine" (don't repeat).
 Other queued ideas: rm -rf in prod (junior), client "small change", amma and the remote, relatives asking salary, saree shop "5 mins", dad finds the report card.
 Love ideas: she says "I'm fine" (she is NOT fine), "where are you?" 12 calls in 5 mins, forgot the anniversary, first date bill split, couple fight over what to eat ("anything" → rejects everything).
 Breakup ideas: ex texts "hey" at 2 AM, breakup but still sharing the OTT password, sad-song playlist mode + rain, changing status to single → mom starts marriage talk the same day, returning gifts one by one.
@@ -50,7 +50,7 @@ Breakup ideas: ex texts "hey" at 2 AM, breakup but still sharing the OTT passwor
 - White rounded caption box at the top with `POV: ...` + emoji. Speech bubbles repeat every voice line (many people watch muted).
 - Banners: green for good news, red for bad news. Dark end card with a CTA.
 - Watermark: `reel/watermark.png` overlaid at x=18,y=640, or at 267,166 under the caption when the middle is busy
-- Voice: Piper `en-us-ryan-high`. Dev voice: `asetrate=22050*1.2,aresample=44100,atempo=1/1.12`. Manager: `asetrate=22050*0.84,aresample=44100,atempo=1.1`. DynamoDB: `*0.9, atempo=1.05`. S3: `*1.42, atempo=1/1.25`. Narrator: unchanged. Uncle: `*0.78, atempo=1.15`. Amma: `*1.34, atempo=1/1.2`. Friend (Rahul): `*1.08, atempo=1/1.02`. Then trim silence, highpass, compress.
+- Voice: Piper `en-us-ryan-high`. Dev voice: `asetrate=22050*1.2,aresample=44100,atempo=1/1.12`. Manager: `asetrate=22050*0.84,aresample=44100,atempo=1.1`. DynamoDB: `*0.9, atempo=1.05`. S3: `*1.42, atempo=1/1.25`. Narrator: unchanged. Uncle: `*0.78, atempo=1.15`. Amma: `*1.34, atempo=1/1.2`. Friend (Rahul): `*1.08, atempo=1/1.02`. Girlfriend: `*1.4, atempo=1/1.22`. Then trim silence, highpass, compress.
 - Music and SFX are synthesized in numpy (no copyrighted audio). Background is ducked under the voice.
 
 ## Voice without the piper package (pip blocked)
@@ -71,6 +71,7 @@ Phonemes for Tech2 are in `tts/lines5_ipa.txt`. Verified against real-Piper line
 - `reel/audioN.py`: soundtrack for each reel (reads voice WAVs from `../tts/`)
 - `reel/telugu.py`: Telugu text (`te_text`, `te_width`, `te_bubble`) rendered with PIL+raqm, font `fonts/NotoSansTelugu-Bold.ttf` (OFL)
 - `reel/synth.py`: shared synth helpers (tabla groove, pop_groove, buzz, whoosh, boom, steps, mixdown). New reels: `os.environ['SYNTH_DUR']=...` then `from synth import *` (see audio7/audio8)
+- `reel/render9.py`: Love reel "I'm fine" (sunset park bench set, girlfriend character: `hair="ponytail"`, `blush`, pink top, no tie; storm cloud, FINE-O-METER, snow/freeze, fire). Sample video: `reels/sample-love1-im-fine.mp4`
 - `reel/render7.py` (friends/cinema set, notifications, MEANWHILE insets), `reel/render8.py` (office standup)
 - `tts/linesN.txt`: voice lines (`name|length_scale|voice|text`) and the generated WAVs
 
