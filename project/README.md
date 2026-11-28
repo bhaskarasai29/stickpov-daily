@@ -34,6 +34,8 @@ Handoff doc for continuing the daily stick-figure comedy reels in a new chat.
 
 Used ideas: guest already ate, 5 mins away, standup 2 mins (don't repeat).
 Other queued ideas: rm -rf in prod (junior), client "small change", amma and the remote, relatives asking salary, saree shop "5 mins", dad finds the report card.
+Love ideas: she says "I'm fine" (she is NOT fine), "where are you?" 12 calls in 5 mins, forgot the anniversary, first date bill split, couple fight over what to eat ("anything" → rejects everything).
+Breakup ideas: ex texts "hey" at 2 AM, breakup but still sharing the OTT password, sad-song playlist mode + rain, changing status to single → mom starts marriage talk the same day, returning gifts one by one.
 
 ## Posting (automatic)
 - Instagram @stickpov.daily is connected through the Windsor.ai for Social Media connector (connector `instagram`, account `17841415191097785`, action `create_video_post`, then `create_comment` for the question).

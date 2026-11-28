@@ -12,7 +12,8 @@ Goal: a **new reel every single day**. Make the reels for the coming **Saturday 
 - Check what is already posted (Windsor.ai for Social Media `get_data`, connector `instagram`, fields `media_id, media_caption, media_permalink, timestamp`, `date_preset` `last_30dT`) and what is already scheduled (`list_triggers`, names start with `Stick POV: post`). Skip dates that already have a post scheduled.
 
 ## 3. Pick the ideas
-- Weekly mix (7 reels): Office ×2, Family ×2, Friends ×1–2, Trending ×1, Tech ×1 (comedy + real update). All in English (no Telugu-voice reels: the owner dropped the Godavari special because there is no good Telugu voice).
+- Weekly mix (7 reels): Family ×2, Love ×1, Breakup ×1, Office ×1, Friends ×1, Tech or Trending ×1 (alternate weeks; tech = comedy + real update). All in English (no Telugu-voice reels).
+- Love & breakup reels: clean, relatable couple comedy (PG, no explicit content, no real people). Keep the emotion roller-coaster: cute → jealous/angry → heartbroken → funny twist. Use a girlfriend character (add a `hair="ponytail"` style or similar to draw_char, bright top, no tie) and the hero; for breakups mix sad music + fake-dramatic rain/violin moments with a comic payoff.
 - Take ideas from the queue in README and add fresh ones. Never repeat a "Used ideas" entry.
 - Tech reel: search the web for a real DevOps/cloud update from the last couple of weeks and verify every fact against the official docs or announcement before building. Put only verified facts on screen and in the caption.
 
