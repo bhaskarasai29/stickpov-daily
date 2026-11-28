@@ -1,0 +1,13 @@
+v1|0.95|dev|cute|Babe, are you okay?
+v2|1.15|gf|cold|I'm fine.
+v3|1.0|dev|nervous|Did I... do something?
+v4|1.2|gf|cold|Nothing.
+v5|0.95|dev|nervous|Is it because I replied just "k"?
+v6|0.85|gf|angry|Oh! So NOW you remember!
+s1|1.25|gf|sad|You never... have time for me.
+s2|1.1|dev|sincere|I'm sorry. You're my favorite notification.
+s3|1.6|gf|sweet|...Idiot.
+v7|0.85|dev|panic|Biryani? Ice cream? Both?
+v8|1.6|gf|sweet|...Both.
+v9|1.0|gf|cold|But I'm still not fine.
+v10|1.0|nar|plain|She's never fine. Tag your partner!

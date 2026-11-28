@@ -60,6 +60,22 @@ python3 piper_ort.py en-us-ryan-high.onnx 0.95 raw_a1.wav "maɪ tˈɛst ɛnvˈa�
 ```
 Phonemes for Tech2 are in `tts/lines5_ipa.txt`. Verified against real-Piper lines t7/m2: same voice, durations within ~7%. Always pass `-nostdin` to ffmpeg inside `while read` loops. Piper takes vary in length per run, so measure the WAVs and fit the timeline to them.
 
+## Emotional voices (use in every reel)
+Tag each line with an emotion (`tts/lines9e_ipa.txt`: `name|length_scale|voice|emotion|ipa`). Apply the character FX first, then the emotion chain, then the usual POST chain. Piper expressiveness via env `NOISE_SCALE` / `NOISE_W` (see `tts/piper_ort.py`).
+
+| emotion | NOISE_SCALE NOISE_W | length_scale | ffmpeg chain (after character FX) |
+|---|---|---|---|
+| cute | 0.667 0.8 | 0.95 | `rubberband=pitch=1.03` |
+| cold | 0.5 0.35 | 1.15–1.2 | `rubberband=pitch=0.96:tempo=0.95` |
+| nervous | 0.667 0.8 | 0.95–1.0 | `vibrato=f=7:d=0.12` |
+| angry | 0.85 0.9 | 0.85 | `rubberband=pitch=1.07:tempo=1.06,asoftclip=type=tanh,volume=1.6` |
+| sad / crying | 0.8 1.15 | 1.25 | `rubberband=pitch=0.95:tempo=0.9,vibrato=f=5.5:d=0.2,tremolo=f=5.5:d=0.18,aecho=0.8:0.6:70:0.25` (+ sob SFX before) |
+| sincere | 0.667 0.9 | 1.1 | `rubberband=pitch=0.98:tempo=0.93,aecho=0.8:0.5:55:0.15` |
+| sweet / teary-happy | 0.7 1.0 | 1.15–1.6 | `rubberband=pitch=1.05,vibrato=f=6:d=0.08,aecho=0.8:0.5:50:0.15` |
+| panic | 0.75 1.0 | 0.85 | `rubberband=pitch=1.06:tempo=1.1` |
+
+Pair every emotional beat with visuals + music: sad = desaturated sky, rain, vignette, slow push-in, violin (`violin()` in `reel/audio9.py`); angry = fire/steam/red flash/zoom punch; sweet = golden sky, big heart, warm swell.
+
 ## Code layout
 - `reel/render.py`: shared drawing library (character, faces, expressions, helpers) + Day 1 timeline
 - `reel/render2.py`: Day 2 (office room v2, desk, bubbles, banners)

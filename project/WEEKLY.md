@@ -23,6 +23,7 @@ Goal: a **new reel every single day**. Make the reels for the coming **Saturday 
 - Upbeat music the whole way (`pop_groove` / `groove` in synth.py), SFX on every action (pops, whooshes, boings, thuds, record scratches), camera shake or zoom punch on each punchline.
 - Big exaggerated faces and reactions, fast walks, bright colors; escalate the joke 2–3 times, then land a twist in the last 3 s before a short (≤3 s) end card.
 - Emotion roller-coaster in EVERY reel (owner's rule: no reel may feel flat): at least 3–4 clearly different emotions, e.g. happy/excited → shock → angry (steam, red flash, shouting) → crying/despair → funny twist or sweet relief. Show each with big face changes (`joy`, `shock`, `angry`, `cry`, `tired`, `smirk`...), a music/color shift and a matching SFX. Plan the emotion beats before writing lines.
+- Emotional voices: every line gets an emotion tag and the matching voice chain from README "Emotional voices". Love/breakup reels need at least one real heartfelt beat (sad + sincere + sweet) before the comic twist, like `reels/sample-love1-im-fine.mp4`.
 - Profile grid must look fun at a glance: every cover (thumb_offset) shows a big expressive face plus a readable bubble/banner, and consecutive reels use different dominant colors/sets so the grid never looks repetitive.
 - Relatable first: everyday Indian office/family/friends moments people instantly tag friends in.
 - Cover frame: pick the funniest, most readable frame and pass its time as `thumb_offset` (milliseconds) in the post params.

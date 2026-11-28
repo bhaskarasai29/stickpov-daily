@@ -1,0 +1,13 @@
+v1|0.95|dev|cute|bˈeɪb, ɑːɹ juː oʊkˈeɪ?
+v2|1.15|gf|cold|aɪm fˈaɪn.
+v3|1.0|dev|nervous|dˈɪd aɪ... dˈuː sˈʌmθɪŋ?
+v4|1.2|gf|cold|nˈʌθɪŋ.
+v5|0.95|dev|nervous|ɪz ɪt bɪkˈʌz aɪ ɹᵻplˈaɪd dʒˈʌst kˈeɪ?
+v6|0.85|gf|angry|ˈoʊ! sˈoʊ nˈaʊ juː ɹᵻmˈɛmbɚ!
+s1|1.25|gf|sad|juː nˈɛvɚ... hæv tˈaɪm fɔːɹ mˈiː.
+s2|1.1|dev|sincere|aɪm sˈɑːɹi. jʊɹ maɪ fˈeɪvɚɹɪt nˌoʊɾɪfɪkˈeɪʃən.
+s3|1.6|gf|sweet|ˈɪdiət.
+v7|0.85|dev|panic|bɪɹjˈɑːni? ˈaɪs kɹˈiːm? bˈoʊθ?
+v8|1.6|gf|sweet|bˈoʊθ.
+v9|1.0|gf|cold|bˌʌt aɪm stˈɪl nˈɑːt fˈaɪn.
+v10|1.0|nar|plain|ʃiːz nˈɛvɚ fˈaɪn. tˈæɡ jʊɹ pˈɑːɹtnɚ!
