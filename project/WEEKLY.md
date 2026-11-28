@@ -1,6 +1,6 @@
 # Weekly reel batch (runs every Thursday morning IST)
 
-Goal: a **new reel every single day**. Make the reels for the coming **Saturday → Friday** (7 days, exactly one per day, no gaps), get the owner's OK, then schedule them on Instagram. Nothing gets posted without the owner's approval. Talk to the owner in Tenglish (Telugu + English mix); videos stay in English, except the weekly Godavari special (Telugu text).
+Goal: a **new reel every single day**. Make the reels for the coming **Saturday → Friday** (7 days, exactly one per day, no gaps), get the owner's OK, then schedule them on Instagram. Nothing gets posted without the owner's approval. Talk to the owner in Tenglish (Telugu + English mix); videos stay in English.
 
 ## 1. Setup
 1. Attach the repo with `add_repo` (owner `kudipudirk`, repo `stickpov-reels`, access `push`), then clone it to `/home/claude/stickpov-reels` as the tool result says.
@@ -12,7 +12,7 @@ Goal: a **new reel every single day**. Make the reels for the coming **Saturday 
 - Check what is already posted (Windsor.ai for Social Media `get_data`, connector `instagram`, fields `media_id, media_caption, media_permalink, timestamp`, `date_preset` `last_30dT`) and what is already scheduled (`list_triggers`, names start with `Stick POV: post`). Skip dates that already have a post scheduled.
 
 ## 3. Pick the ideas
-- Weekly mix (7 reels): Office ×1–2, Family ×1–2, Friends ×1–2, Trending ×1, Tech ×1 (comedy + real update), **Godavari special ×1** (see below).
+- Weekly mix (7 reels): Office ×2, Family ×2, Friends ×1–2, Trending ×1, Tech ×1 (comedy + real update). All in English (no Telugu-voice reels: the owner dropped the Godavari special because there is no good Telugu voice).
 - Take ideas from the queue in README and add fresh ones. Never repeat a "Used ideas" entry.
 - Tech reel: search the web for a real DevOps/cloud update from the last couple of weeks and verify every fact against the official docs or announcement before building. Put only verified facts on screen and in the caption.
 
@@ -25,13 +25,6 @@ Goal: a **new reel every single day**. Make the reels for the coming **Saturday 
 - Cover frame: pick the funniest, most readable frame and pass its time as `thumb_offset` (milliseconds) in the post params.
 - Dead-air check: `python3 reel/qa_dead.py <video>` must report liveliness 100% (no stretch ≥1.5 s where nothing changes). Fix any dead stretch with motion/gags, e.g. with `reel/punch.py` overlays (see punch1/5/6/8.py).
 - Quality gate before sending previews: watch the contact sheet + a few frames of every reel and score it honestly (hook, pace, punchline, polish). Rework anything that feels slow or flat; don't send a reel you wouldn't share yourself.
-
-## Godavari special (1 reel per week)
-- East Godavari Telugu slang (Godavari yaasa), in Telugu script on screen: use `reel/telugu.py` (`te_bubble`, `te_text`; font in `fonts/`). Cairo's own text can't shape Telugu, so never use `text()` for Telugu.
-- Natural East Godavari words/tone: ఏమండీ, ఏంటో, బావా, అబ్బాయి, మరి, కదండీ, ఏం చేస్తాం, అమ్మో — polite "-అండీ" endings, warm and teasing. Keep lines short (≤ 6 words per bubble line, 2 lines max).
-- Voice: there is no Telugu TTS here (Hugging Face is blocked and Piper's Telugu voices sound bookish), and the English Ryan voice must never read Telugu. Make it a text + music + SFX reel (reactions, gasps via SFX). If the owner sends voice notes for the lines, use those instead (trim, highpass, compress; pitch-shift per character only if they ask).
-- Caption in Tenglish + Telugu hashtags (#telugumemes #godavari #eastgodavari #telugucomedy #telugureels #rajahmundry #kakinada + #stickpov).
-- In the approval message, list the Telugu lines separately so the owner can fix the slang before anything is scheduled.
 
 ## 4. Build each reel (one at a time)
 - Follow "How to build a reel" in README. New reel = new `reel/renderN.py` + `reel/audioN.py` (use `synth.py`) + `tts/linesN.txt` and `tts/linesN_ipa.txt`.

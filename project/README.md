@@ -14,7 +14,7 @@ Handoff doc for continuing the daily stick-figure comedy reels in a new chat.
   ```
 - Profile pic: `docs/profile_pic.png`
 - Content mix per week: Office/IT ×2, Family ×2, Friends/college ×2, Trending ×1, plus 1–2 DevOps/tech-update reels in "comedy + real update" format
-- Language: English voice and text in the videos, plus one **Godavari special** per week in East Godavari Telugu slang (Telugu text via `reel/telugu.py`, no TTS voice). The owner talks in Telugu/English (Tenglish).
+- Language: English voice and text in the videos (Godavari/Telugu special dropped by the owner; `reel/telugu.py` stays for future use). The owner talks in Telugu/English (Tenglish).
 - Cadence: a new reel every day, energetic comedy (see Energy rules in WEEKLY.md).
 - Workflow: make one reel at a time, on request (no bulk batches). Fact-check every tech reel against the latest official docs before building it.
 
