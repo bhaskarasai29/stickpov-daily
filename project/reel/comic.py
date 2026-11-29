@@ -1,0 +1,270 @@
+"""Comic-art cast for Stick POV (original characters, drawn with cairo).
+draw_bust(c, who, expr, t, look=(0, 0)) draws head + shoulders centred on the head at (0, 0).
+who:  hero | manager | amma | gf
+expr: neutral | happy | shock | angry | cry
+Style: thick black ink outlines, flat colors + one cel-shade, big expressive eyes."""
+import math
+import cairo
+from render import hexc, rrect, text
+
+INK = (0.07, 0.06, 0.08, 1)
+LW = 6
+
+CAST = {
+    "hero":    dict(skin="#E2A877", hair="#1E1A1A", shirt="#5B9BD5", name="Ravi (hero)"),
+    "manager": dict(skin="#CF9466", hair="#6B6B6B", shirt="#3A3F4B", name="Boss"),
+    "amma":    dict(skin="#C9875A", hair="#1A1414", shirt="#1F9E6E", name="Amma"),
+    "gf":      dict(skin="#EDBA8C", hair="#2B1A12", shirt="#F2B632", name="Priya (gf)"),
+}
+
+def ink(c, w=LW):
+    c.set_source_rgba(*INK); c.set_line_width(w); c.stroke()
+
+def fill_ink(c, col, w=LW):
+    c.set_source_rgba(*col); c.fill_preserve(); ink(c, w)
+
+def ellipse(c, x, y, rx, ry):
+    c.save(); c.translate(x, y); c.scale(rx, ry); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
+
+def shade(c, path_fn, dx=22, a=0.16):
+    """cel shade: darken the right side of a shape"""
+    c.save(); path_fn(); c.clip()
+    c.translate(dx, 0); path_fn(); c.restore()
+    c.save(); path_fn(); c.clip()
+    c.rectangle(dx * 0.6, -400, 600, 800); c.set_source_rgba(0, 0, 0, a); c.fill()
+    c.restore()
+
+def head_path(c):
+    c.move_to(0, -104)
+    c.curve_to(58, -104, 90, -66, 90, -12)
+    c.curve_to(90, 40, 70, 84, 36, 100)
+    c.curve_to(18, 108, -18, 108, -36, 100)
+    c.curve_to(-70, 84, -90, 40, -90, -12)
+    c.curve_to(-90, -66, -58, -104, 0, -104)
+    c.close_path()
+
+# ---------------- body ----------------
+def torso(c, who):
+    p = CAST[who]
+    def body_path():
+        c.new_path()
+        c.move_to(-46, 92); c.curve_to(-120, 110, -150, 140, -158, 230)
+        c.line_to(158, 230); c.curve_to(150, 140, 120, 110, 46, 92); c.close_path()
+    # neck
+    c.rectangle(-30, 70, 60, 50); c.set_source_rgba(*hexc(p["skin"])); c.fill_preserve(); ink(c)
+    c.rectangle(-30, 70, 60, 22); c.set_source_rgba(0, 0, 0, 0.15); c.fill()
+    body_path(); fill_ink(c, hexc(p["shirt"]))
+    c.save(); body_path(); c.clip(); c.rectangle(40, 80, 200, 200); c.set_source_rgba(0, 0, 0, 0.14); c.fill(); c.restore()
+    if who == "hero":
+        for s in (-1, 1):   # collar
+            c.move_to(0, 112); c.line_to(s * 40, 92); c.line_to(s * 52, 128); c.close_path(); fill_ink(c, hexc("#EAF3FB"), 4)
+        c.move_to(-34, 104); c.line_to(-10, 196); c.move_to(34, 104); c.line_to(10, 196)
+        c.set_source_rgba(*hexc("#D93A3A")); c.set_line_width(7); c.stroke()
+        rrect(c, -26, 186, 52, 40, 6); fill_ink(c, hexc("#FFFFFF"), 4)
+        c.rectangle(-18, 194, 14, 16); c.set_source_rgba(*hexc("#5B9BD5")); c.fill()
+        for k in range(2): c.rectangle(0, 196 + k * 8, 18, 4); c.set_source_rgba(0.3, 0.3, 0.3, 1); c.fill()
+    elif who == "manager":
+        c.move_to(-40, 96); c.line_to(0, 200); c.line_to(40, 96); c.close_path(); fill_ink(c, hexc("#F4F4F4"), 4)
+        c.move_to(0, 104); c.line_to(-12, 120); c.line_to(0, 205); c.line_to(12, 120); c.close_path(); fill_ink(c, hexc("#D93A3A"), 4)
+        c.move_to(-12, 104); c.line_to(12, 104); c.line_to(8, 120); c.line_to(-8, 120); c.close_path(); fill_ink(c, hexc("#B52A2A"), 3)
+        for s in (-1, 1):   # lapels
+            c.move_to(s * 40, 96); c.line_to(s * 8, 210); c.line_to(s * 60, 150); c.line_to(s * 62, 110); c.close_path()
+            fill_ink(c, hexc("#2C303A"), 4)
+        c.move_to(-110, 150); c.line_to(-80, 150); c.set_source_rgba(*hexc("#FFFFFF")); c.set_line_width(5); c.stroke()
+    elif who == "amma":
+        c.move_to(-46, 92); c.curve_to(-20, 120, 20, 120, 46, 92); ink(c, 4)
+        # pallu over her left shoulder (our right)
+        c.move_to(-30, 230); c.curve_to(10, 160, 50, 110, 80, 98); c.line_to(130, 120)
+        c.curve_to(110, 170, 80, 210, 60, 230); c.close_path(); fill_ink(c, hexc("#E8558E"), 5)
+        c.move_to(-14, 230); c.curve_to(22, 168, 60, 120, 92, 104)
+        c.set_source_rgba(*hexc("#F5C542")); c.set_line_width(8); c.stroke()
+        for k in range(5):
+            c.arc(40 + k * 16, 170 - k * 12, 3, 0, 2 * math.pi); c.set_source_rgba(*hexc("#F5C542")); c.fill()
+    elif who == "gf":
+        c.move_to(-36, 92); c.curve_to(-20, 140, 20, 140, 36, 92); ink(c, 4)
+        c.move_to(-36, 92); c.curve_to(-20, 140, 20, 140, 36, 92); c.close_path()
+        c.set_source_rgba(*hexc(p["skin"])); c.fill()
+        for k in range(4):
+            c.arc(-60 + k * 40, 190, 6, 0, 2 * math.pi); c.set_source_rgba(*hexc("#FFFFFF", 0.9)); c.fill()
+        c.arc(-40, 165, 5, 0, 2 * math.pi); c.arc(30, 160, 5, 0, 2 * math.pi); c.set_source_rgba(*hexc("#FFFFFF", 0.9)); c.fill()
+
+# ---------------- hair behind / in front ----------------
+def hair_back(c, who, t):
+    col = hexc(CAST[who]["hair"])
+    if who == "gf":
+        sway = 4 * math.sin(t * 2)
+        c.move_to(-86, -40); c.curve_to(-120, 40, -118, 140, -100 + sway, 190)
+        c.line_to(100 + sway, 190); c.curve_to(118, 140, 120, 40, 86, -40); c.close_path(); fill_ink(c, col)
+    elif who == "amma":
+        ellipse(c, 70, -90, 42, 38); fill_ink(c, col)          # bun
+        for k in range(7):                                    # jasmine string
+            a = -2.4 + k * 0.42
+            ellipse(c, 70 + 46 * math.cos(a), -90 + 42 * math.sin(a), 8, 8); fill_ink(c, hexc("#FFFFFF"), 3)
+
+def hair_front(c, who, t):
+    col = hexc(CAST[who]["hair"])
+    if who == "hero":
+        c.move_to(-92, -10)
+        c.curve_to(-100, -70, -70, -118, -20, -122)
+        pts = [(-50, -150), (-10, -126), (10, -160), (34, -124), (70, -146), (66, -110), (100, -112), (88, -60)]
+        for x, y in pts: c.line_to(x, y)
+        c.curve_to(94, -30, 92, -10, 88, 4)
+        c.curve_to(70, -50, 30, -70, -10, -62)
+        c.curve_to(-40, -58, -70, -50, -92, -10); c.close_path(); fill_ink(c, col)
+        c.move_to(-30, -110); c.curve_to(-10, -118, 20, -116, 40, -106)
+        c.set_source_rgba(1, 1, 1, 0.25); c.set_line_width(6); c.stroke()
+    elif who == "manager":
+        for s in (-1, 1):
+            c.move_to(s * 88, -40); c.curve_to(s * 100, -10, s * 98, 20, s * 86, 40)
+            c.curve_to(s * 80, 10, s * 78, -20, s * 88, -40); c.close_path(); fill_ink(c, col, 4)
+        c.move_to(-40, -86); c.curve_to(-20, -98, 10, -98, 26, -90)
+        c.set_source_rgba(1, 1, 1, 0.55); c.set_line_width(8); c.stroke()   # bald shine
+    elif who == "amma":
+        c.move_to(-92, 0); c.curve_to(-96, -80, -50, -110, 0, -108)
+        c.curve_to(50, -110, 96, -80, 92, 0)
+        c.curve_to(80, -50, 40, -74, 0, -74); c.curve_to(-40, -74, -80, -50, -92, 0); c.close_path(); fill_ink(c, col)
+        c.move_to(0, -106); c.line_to(0, -76); c.set_source_rgba(*hexc("#C0392B")); c.set_line_width(4); c.stroke()  # sindoor parting
+    elif who == "gf":
+        c.move_to(-92, 10); c.curve_to(-100, -80, -50, -116, 6, -114)
+        c.curve_to(60, -112, 98, -80, 92, 10)
+        c.curve_to(84, -40, 64, -64, 40, -70)
+        c.curve_to(20, -40, -20, -30, -60, -36)       # side-swept fringe
+        c.curve_to(-80, -30, -88, -10, -92, 10); c.close_path(); fill_ink(c, col)
+        c.move_to(-20, -96); c.curve_to(10, -104, 40, -100, 60, -90)
+        c.set_source_rgba(1, 1, 1, 0.2); c.set_line_width(6); c.stroke()
+        rrect(c, 52, -84, 30, 14, 6); fill_ink(c, hexc("#FF6FA8"), 3)   # hair clip
+
+# ---------------- face ----------------
+def brows(c, expr, who):
+    w = 9 if who != "gf" else 7
+    for s in (-1, 1):
+        x = 36 * s
+        c.new_path()
+        if expr == "angry":      # inner ends pulled down
+            c.move_to(x + 20 * s, -54); c.line_to(x - 16 * s, -34)
+        elif expr == "cry":      # inner ends pushed up
+            c.move_to(x + 20 * s, -44); c.line_to(x - 16 * s, -60)
+        elif expr == "shock":
+            c.move_to(x - 18, -66); c.curve_to(x - 6, -78, x + 6, -78, x + 18, -66)
+        elif expr == "happy":
+            c.move_to(x - 18, -50); c.curve_to(x - 6, -60, x + 6, -60, x + 18, -50)
+        else:
+            c.move_to(x - 18, -46); c.curve_to(x - 6, -52, x + 6, -52, x + 18, -46)
+        c.set_source_rgba(*INK); c.set_line_width(w); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke()
+    c.set_line_cap(cairo.LINE_CAP_BUTT)
+
+def eyes(c, expr, look, who):
+    lx, ly = look
+    for s in (-1, 1):
+        x, y = 36 * s, -12
+        c.new_path()
+        if expr == "happy":      # ^ ^
+            c.move_to(x - 16, y + 4); c.curve_to(x - 8, y - 14, x + 8, y - 14, x + 16, y + 4)
+            c.set_source_rgba(*INK); c.set_line_width(7); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke()
+            continue
+        if expr == "cry":        # > <
+            c.move_to(x - 14 * s, y - 10); c.line_to(x + 10 * s, y); c.line_to(x - 14 * s, y + 10)
+            c.set_source_rgba(*INK); c.set_line_width(7); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke()
+            continue
+        rx, ry = (20, 27) if expr == "shock" else (17, 22)
+        ellipse(c, x, y, rx, ry); fill_ink(c, (1, 1, 1, 1), 4)
+        pr = 5 if expr == "shock" else 10
+        px, py = x + lx * 0.5, y + ly * 0.5 + 2
+        c.arc(px, py, pr, 0, 2 * math.pi); c.set_source_rgba(*INK); c.fill()
+        if expr != "shock":
+            c.arc(px - 3, py - 4, 3.2, 0, 2 * math.pi); c.set_source_rgba(1, 1, 1, 1); c.fill()
+        if expr == "angry":      # heavy, slanted upper lid
+            c.save(); ellipse(c, x, y, rx + 3, ry + 3); c.clip()
+            inner, outer = (y - 2, y - 14)
+            c.move_to(x - 26, y - 32); c.line_to(x + 26, y - 32)
+            c.line_to(x + 26, inner if s < 0 else outer); c.line_to(x - 26, outer if s < 0 else inner); c.close_path()
+            c.set_source_rgba(*hexc(CAST[who]["skin"])); c.fill_preserve(); c.set_source_rgba(*INK); c.set_line_width(5); c.stroke()
+            c.restore()
+        if who in ("gf", "amma"):  # lashes on the outer corner
+            for k in range(3):
+                a = (-2.5 + k * 0.32) if s < 0 else (-0.64 - k * 0.32)
+                c.move_to(x + rx * math.cos(a), y + ry * math.sin(a)); c.line_to(x + (rx + 9) * math.cos(a), y + (ry + 9) * math.sin(a))
+            c.set_source_rgba(*INK); c.set_line_width(3.5); c.stroke()
+    c.set_line_cap(cairo.LINE_CAP_BUTT)
+
+def nose(c):
+    c.move_to(-2, 8); c.curve_to(6, 22, 8, 28, -4, 32)
+    c.set_source_rgba(*INK); c.set_line_width(4); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke(); c.set_line_cap(cairo.LINE_CAP_BUTT)
+
+def mouth(c, expr, t):
+    y = 60
+    if expr == "happy":
+        c.move_to(-36, y - 8); c.curve_to(-30, y + 36, 30, y + 36, 36, y - 8); c.close_path(); fill_ink(c, hexc("#7A1F2B"), 5)
+        c.save(); c.move_to(-36, y - 8); c.curve_to(-30, y + 36, 30, y + 36, 36, y - 8); c.close_path(); c.clip()
+        ellipse(c, 0, y + 26, 18, 10); c.set_source_rgba(*hexc("#FF7E8A")); c.fill()
+        c.rectangle(-36, y - 10, 72, 10); c.set_source_rgba(1, 1, 1, 1); c.fill(); c.restore()
+    elif expr == "shock":
+        ellipse(c, 0, y + 10, 16, 24 + 2 * math.sin(t * 9)); fill_ink(c, hexc("#7A1F2B"), 5)
+    elif expr == "angry":
+        rrect(c, -34, y - 6, 68, 28, 8); fill_ink(c, (1, 1, 1, 1), 5)
+        c.move_to(-34, y + 8); c.line_to(34, y + 8)
+        for k in range(1, 5): c.move_to(-34 + k * 13.6, y - 6); c.line_to(-34 + k * 13.6, y + 22)
+        c.set_source_rgba(*INK); c.set_line_width(3); c.stroke()
+    elif expr == "cry":
+        c.move_to(-30, y + 20); c.curve_to(-26, y - 10, 26, y - 10, 30, y + 20)
+        c.curve_to(10, y + 12 + 3 * math.sin(t * 14), -10, y + 12, -30, y + 20); c.close_path(); fill_ink(c, hexc("#7A1F2B"), 5)
+    else:
+        c.move_to(-20, y); c.curve_to(-8, y + 12, 8, y + 12, 20, y)
+        c.set_source_rgba(*INK); c.set_line_width(5); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke(); c.set_line_cap(cairo.LINE_CAP_BUTT)
+
+def extras(c, who, expr, t):
+    if who == "manager":
+        for s in (-1, 1):
+            rrect(c, 36 * s - 27, -36, 54, 44, 12); c.set_source_rgba(0.8, 0.9, 1, 0.18); c.fill_preserve(); ink(c, 6)
+        c.move_to(-9, -16); c.line_to(9, -16); ink(c, 6)
+        c.move_to(0, 40); c.curve_to(-14, 30, -40, 34, -46, 50); c.curve_to(-30, 46, -14, 48, 0, 46)
+        c.curve_to(14, 48, 30, 46, 46, 50); c.curve_to(40, 34, 14, 30, 0, 40); c.close_path()
+        fill_ink(c, hexc("#4A4A4A"), 3)
+    if who == "amma":
+        ellipse(c, 0, -50, 6, 6); c.set_source_rgba(*hexc("#D62828")); c.fill()      # bindi
+        for s in (-1, 1):
+            ellipse(c, 90 * s, 34, 7, 7); fill_ink(c, hexc("#F5C542"), 3)            # earrings
+    if who == "gf":
+        for s in (-1, 1):
+            ellipse(c, 88 * s, 30, 5, 5); fill_ink(c, hexc("#FFFFFF"), 2)
+    if expr in ("happy",) or who == "gf":
+        for s in (-1, 1):
+            ellipse(c, 54 * s, 28, 16, 9); c.set_source_rgba(1, 0.35, 0.4, 0.35); c.fill()
+    if expr == "shock":
+        c.move_to(78, -70); c.curve_to(92, -50, 92, -36, 80, -32); c.curve_to(68, -36, 68, -50, 78, -70); c.close_path()
+        fill_ink(c, hexc("#7CC8F5"), 4)
+    if expr == "angry":
+        c.save(); c.translate(58, -78); c.rotate(0.2 * math.sin(t * 10))
+        for a in range(4):
+            c.save(); c.rotate(a * math.pi / 2)
+            c.move_to(4, 4); c.curve_to(10, 2, 14, 8, 16, 16); c.set_source_rgba(*hexc("#E02424")); c.set_line_width(6); c.stroke()
+            c.restore()
+        c.restore()
+        c.save(); head_path(c); c.clip(); c.rectangle(-100, -110, 200, 80); c.set_source_rgba(0.9, 0.1, 0.1, 0.16); c.fill(); c.restore()
+    if expr == "cry":
+        for s in (-1, 1):
+            x = 36 * s
+            c.move_to(x - 8, -2); c.curve_to(x - 12, 40, x - 6, 80, x - 10 + 4 * s, 108)
+            c.line_to(x + 10 + 4 * s, 108); c.curve_to(x + 6, 80, x + 12, 40, x + 8, -2); c.close_path()
+            c.set_source_rgba(*hexc("#5BB8F5", 0.85)); c.fill()
+            p = (t * 1.5 + (0.5 if s > 0 else 0)) % 1
+            ellipse(c, x + s * (20 + 40 * p), -6 - 30 * math.sin(p * math.pi) + 60 * p * p, 6, 8)
+            c.set_source_rgba(*hexc("#5BB8F5", 1 - p)); c.fill()
+
+def draw_bust(c, who, expr="neutral", t=0.0, look=(0, 0)):
+    p = CAST[who]
+    hair_back(c, who, t)
+    torso(c, who)
+    for s in (-1, 1):  # ears
+        ellipse(c, 88 * s, 4, 16, 22); fill_ink(c, hexc(p["skin"]), 5)
+    head_path(c); fill_ink(c, hexc(p["skin"]))
+    c.save(); head_path(c); c.clip()
+    c.move_to(40, -120); c.curve_to(80, -60, 80, 60, 30, 120); c.line_to(200, 120); c.line_to(200, -120); c.close_path()
+    c.set_source_rgba(0, 0, 0, 0.12); c.fill(); c.restore()
+    head_path(c); ink(c)
+    hair_front(c, who, t)
+    brows(c, expr, who)
+    eyes(c, expr, look, who)
+    nose(c)
+    mouth(c, expr, t)
+    extras(c, who, expr, t)
