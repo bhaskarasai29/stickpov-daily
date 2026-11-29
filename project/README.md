@@ -33,7 +33,8 @@ Handoff doc for continuing the daily stick-figure comedy reels in a new chat.
 **(Done in Tech2)** the Tech1 end card teased *"NEXT REEL: AWS on your laptop... for FREE? 🤯"*, so the next tech reel must cover the **AWS Emulator** (free, open-source local AWS emulator written in Rust, announced Nov 2026). Re-verify the facts before building it.
 
 Used ideas: guest already ate, 5 mins away, standup 2 mins, she says "I'm fine" (don't repeat).
-Used mood ideas (manual-upload mood reels, made via the "mood reel" keyword): two coffees out of habit.
+Used mood ideas (manual-upload mood reels, made via the "mood reel" keyword): two coffees out of habit, last voice note at the rainy bus stop.
+Used no-dialogue comedy ideas (manual upload, music + SFX + labels only, owner's reference style): salary day (RENT/EMI/CREDIT CARD arms grab the pile).
 Other queued ideas: rm -rf in prod (junior), client "small change", amma and the remote, relatives asking salary, saree shop "5 mins", dad finds the report card.
 Love ideas: she says "I'm fine" (she is NOT fine), "where are you?" 12 calls in 5 mins, forgot the anniversary, first date bill split, couple fight over what to eat ("anything" → rejects everything).
 Breakup ideas: ex texts "hey" at 2 AM, breakup but still sharing the OTT password, sad-song playlist mode + rain, changing status to single → mom starts marriage talk the same day, returning gifts one by one.
@@ -89,6 +90,8 @@ Pair every emotional beat with visuals + music: sad = desaturated sky, rain, vig
 - `reel/telugu.py`: Telugu text (`te_text`, `te_width`, `te_bubble`) rendered with PIL+raqm, font `fonts/NotoSansTelugu-Bold.ttf` (OFL)
 - `reel/synth.py`: shared synth helpers (tabla groove, pop_groove, buzz, whoosh, boom, steps, mixdown). New reels: `os.environ['SYNTH_DUR']=...` then `from synth import *` (see audio7/audio8)
 - `reel/render10.py`: Mood reel (no dialogue): rainy night cafe, bokeh, two cups, empty chair, cinematic push-in, vignette + film grain, bottom caption only; piano + rain in `audio10.py`. Sample: `reels/sample-mood1-two-coffees.mp4` (not scheduled)
+- `reel/render11.py`: No-dialogue comedy "POV: Salary day" (coin pile, grabbing arms with labels, BALANCE chip, manager TEAM PARTY FUND box, faint). `audio11.py`. Video `reels/20261129-off4-salary-day.mp4` (not committed, manual upload)
+- `reel/render12.py`: Mood reel "last voice note" (rainy night bus stop, tube light, phone card with a playing voice-note waveform, last bus passes). `audio12.py`. Video `reels/20261129-mood2-last-voice-note.mp4` (not committed)
 - `reel/render9.py`: Love reel "I'm fine" (sunset park bench set, girlfriend character: `hair="ponytail"`, `blush`, pink top, no tie; storm cloud, FINE-O-METER, snow/freeze, fire). Sample video: `reels/sample-love1-im-fine.mp4`
 - `reel/render7.py` (friends/cinema set, notifications, MEANWHILE insets), `reel/render8.py` (office standup)
 - `tts/linesN.txt`: voice lines (`name|length_scale|voice|text`) and the generated WAVs
