@@ -87,6 +87,7 @@ Pair every emotional beat with visuals + music: sad = desaturated sky, rain, vig
 - `reel/audioN.py`: soundtrack for each reel (reads voice WAVs from `../tts/`)
 - `reel/telugu.py`: Telugu text (`te_text`, `te_width`, `te_bubble`) rendered with PIL+raqm, font `fonts/NotoSansTelugu-Bold.ttf` (OFL)
 - `reel/synth.py`: shared synth helpers (tabla groove, pop_groove, buzz, whoosh, boom, steps, mixdown). New reels: `os.environ['SYNTH_DUR']=...` then `from synth import *` (see audio7/audio8)
+- `reel/render10.py`: Mood reel (no dialogue): rainy night cafe, bokeh, two cups, empty chair, cinematic push-in, vignette + film grain, bottom caption only; piano + rain in `audio10.py`. Sample: `reels/sample-mood1-two-coffees.mp4` (not scheduled)
 - `reel/render9.py`: Love reel "I'm fine" (sunset park bench set, girlfriend character: `hair="ponytail"`, `blush`, pink top, no tie; storm cloud, FINE-O-METER, snow/freeze, fire). Sample video: `reels/sample-love1-im-fine.mp4`
 - `reel/render7.py` (friends/cinema set, notifications, MEANWHILE insets), `reel/render8.py` (office standup)
 - `tts/linesN.txt`: voice lines (`name|length_scale|voice|text`) and the generated WAVs
