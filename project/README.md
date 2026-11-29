@@ -33,6 +33,7 @@ Handoff doc for continuing the daily stick-figure comedy reels in a new chat.
 **(Done in Tech2)** the Tech1 end card teased *"NEXT REEL: AWS on your laptop... for FREE? 🤯"*, so the next tech reel must cover the **AWS Emulator** (free, open-source local AWS emulator written in Rust, announced Nov 2026). Re-verify the facts before building it.
 
 Used ideas: guest already ate, 5 mins away, standup 2 mins, she says "I'm fine" (don't repeat).
+Used mood ideas (manual-upload mood reels, made via the "mood reel" keyword): two coffees out of habit.
 Other queued ideas: rm -rf in prod (junior), client "small change", amma and the remote, relatives asking salary, saree shop "5 mins", dad finds the report card.
 Love ideas: she says "I'm fine" (she is NOT fine), "where are you?" 12 calls in 5 mins, forgot the anniversary, first date bill split, couple fight over what to eat ("anything" → rejects everything).
 Breakup ideas: ex texts "hey" at 2 AM, breakup but still sharing the OTT password, sad-song playlist mode + rain, changing status to single → mom starts marriage talk the same day, returning gifts one by one.
