@@ -15,7 +15,9 @@ CAST = {
     "manager": dict(skin="#CF9466", hair="#6B6B6B", shirt="#3A3F4B", name="Boss"),
     "amma":    dict(skin="#C9875A", hair="#1A1414", shirt="#1F9E6E", name="Amma"),
     "gf":      dict(skin="#EDBA8C", hair="#2B1A12", shirt="#F2B632", name="Priya (gf)"),
+    "saas":    dict(skin="#D9A06F", hair="#9C9C9C", shirt="#8E1B3A", name="Serial saas", style="amma"),
 }
+def style(who): return CAST[who].get("style", who)
 
 def ink(c, w=LW):
     c.set_source_rgba(*INK); c.set_line_width(w); c.stroke()
@@ -45,7 +47,8 @@ def head_path(c):
 
 # ---------------- body ----------------
 def torso(c, who):
-    p = CAST[who]
+    p_who = who; who = style(who)
+    p = CAST[p_who]
     def body_path():
         c.new_path()
         c.move_to(-46, 92); c.curve_to(-120, 110, -150, 140, -158, 230)
@@ -90,7 +93,8 @@ def torso(c, who):
 
 # ---------------- hair behind / in front ----------------
 def hair_back(c, who, t):
-    col = hexc(CAST[who]["hair"])
+    p_who = who; who = style(who)
+    col = hexc(CAST[p_who]["hair"])
     if who == "gf":
         sway = 4 * math.sin(t * 2)
         c.move_to(-86, -40); c.curve_to(-120, 40, -118, 140, -100 + sway, 190)
@@ -102,7 +106,8 @@ def hair_back(c, who, t):
             ellipse(c, 70 + 46 * math.cos(a), -90 + 42 * math.sin(a), 8, 8); fill_ink(c, hexc("#FFFFFF"), 3)
 
 def hair_front(c, who, t):
-    col = hexc(CAST[who]["hair"])
+    p_who = who; who = style(who)
+    col = hexc(CAST[p_who]["hair"])
     if who == "hero":
         c.move_to(-92, -10)
         c.curve_to(-100, -70, -70, -118, -20, -122)
@@ -180,7 +185,7 @@ def eyes(c, expr, look, who):
             c.line_to(x + 26, inner if s < 0 else outer); c.line_to(x - 26, outer if s < 0 else inner); c.close_path()
             c.set_source_rgba(*hexc(CAST[who]["skin"])); c.fill_preserve(); c.set_source_rgba(*INK); c.set_line_width(5); c.stroke()
             c.restore()
-        if who in ("gf", "amma"):  # lashes on the outer corner
+        if style(who) in ("gf", "amma"):  # lashes on the outer corner
             for k in range(3):
                 a = (-2.5 + k * 0.32) if s < 0 else (-0.64 - k * 0.32)
                 c.move_to(x + rx * math.cos(a), y + ry * math.sin(a)); c.line_to(x + (rx + 9) * math.cos(a), y + (ry + 9) * math.sin(a))
@@ -213,6 +218,7 @@ def mouth(c, expr, t):
         c.set_source_rgba(*INK); c.set_line_width(5); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke(); c.set_line_cap(cairo.LINE_CAP_BUTT)
 
 def extras(c, who, expr, t):
+    p_who = who; who = style(who)
     if who == "manager":
         for s in (-1, 1):
             rrect(c, 36 * s - 27, -36, 54, 44, 12); c.set_source_rgba(0.8, 0.9, 1, 0.18); c.fill_preserve(); ink(c, 6)
@@ -268,3 +274,39 @@ def draw_bust(c, who, expr="neutral", t=0.0, look=(0, 0)):
     nose(c)
     mouth(c, expr, t)
     extras(c, who, expr, t)
+
+
+# ---------------- hands + props ----------------
+def hand(c, x, y, rot, who, pose="fist", holding=None, t=0.0, sc=1.0):
+    """forearm coming in from below/side, rotated by rot (0 = pointing up)."""
+    p = CAST[who]
+    sleeve = hexc(p["shirt"])
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(sc, sc)
+    rrect(c, -30, 40, 60, 160, 16); fill_ink(c, sleeve)
+    c.rectangle(-26, 30, 52, 30); c.set_source_rgba(*hexc(p["skin"])); c.fill_preserve(); ink(c, 5)
+    if holding == "remote":
+        rrect(c, -18, -86, 36, 120, 10); fill_ink(c, hexc("#26262C"), 5)
+        c.arc(0, -66, 7, 0, 2 * math.pi); c.set_source_rgba(*hexc("#E5484D")); c.fill()
+        for r in range(3):
+            for k in (-1, 1):
+                c.arc(k * 7, -44 + r * 13, 3.5, 0, 2 * math.pi); c.set_source_rgba(0.75, 0.75, 0.8, 1); c.fill()
+    if holding == "chappal":
+        c.save(); c.translate(0, -70); c.rotate(-0.2)
+        c.move_to(0, -70); c.curve_to(40, -70, 40, 70, 0, 74); c.curve_to(-40, 70, -40, -70, 0, -70); c.close_path()
+        fill_ink(c, hexc("#3D7BE0"), 5)
+        c.move_to(-26, 0); c.curve_to(-10, -40, 10, -40, 26, 0); c.set_source_rgba(*hexc("#FFFFFF")); c.set_line_width(9); c.stroke()
+        c.restore()
+    if holding == "phone":
+        rrect(c, -40, -120, 80, 140, 12); fill_ink(c, hexc("#16171C"), 5)
+    if pose == "open":
+        c.move_to(-34, 40); c.curve_to(-46, -10, -40, -70, -20, -78); c.curve_to(-6, -84, 10, -84, 22, -76)
+        c.curve_to(40, -66, 44, -20, 36, 6); c.line_to(54, -14); c.curve_to(66, -20, 72, -8, 62, 4)
+        c.curve_to(52, 20, 42, 36, 34, 40); c.close_path(); fill_ink(c, hexc(p["skin"]), 5)
+        for k in (-14, 2, 18):
+            c.move_to(k, -70); c.line_to(k, -40); c.set_source_rgba(*INK); c.set_line_width(3); c.stroke()
+    else:
+        ellipse(c, 0, 0, 40, 44); fill_ink(c, hexc(p["skin"]), 5)
+        for k in (-18, 0, 18):
+            c.move_to(k, -40); c.curve_to(k - 4, -30, k - 4, -20, k, -12); c.set_source_rgba(*INK); c.set_line_width(3); c.stroke()
+        ellipse(c, -34, 4, 14, 20); fill_ink(c, hexc(p["skin"]), 4)
+    c.restore()
