@@ -65,6 +65,7 @@ Steps:
 3. If step 2 fails because Instagram could not fetch or process the video (download/format/media error), retry ONCE with video_url set to https://raw.githubusercontent.com/kudipudirk/stickpov-reels/<sha>/reels/<file>.mp4. If that also fails, or it fails for any other reason (auth, permissions, rate limit), do not retry further: report the exact error to the owner and stop.
 4. On success, take the media id from the result and call execute_action with action "create_comment", params {"media_id": "<that id>", "message": "<first comment question>"}. The API cannot pin comments, so ask the owner to pin it in the app.
 5. Get the post link with get_data (fields media_id, media_permalink, timestamp; date_preset "last_3dT") and send the owner a short message: reel name (<file>.mp4), posted time, link, and "first comment pin cheyyandi".
+6. Only if the post succeeded: remove the posted video from the repo to keep it clean (old commits keep a copy, so other scheduled posts are not affected). Attach the repo with add_repo (owner "kudipudirk", repo "stickpov-reels", access "push"), clone it, `git pull --rebase`, `git rm reels/<file>.mp4`, commit "Posted <file>.mp4 to Instagram, removed from reels/", push (if rejected, pull --rebase and push once more). Do not delete or change anything else in the repo. If the post failed, keep the file.
 Do not post, edit or delete anything else.
 ```
 
