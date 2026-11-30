@@ -16,7 +16,12 @@ CAST = {
     "amma":    dict(skin="#C9875A", hair="#1A1414", shirt="#1F9E6E", name="Amma"),
     "gf":      dict(skin="#EDBA8C", hair="#2B1A12", shirt="#F2B632", name="Priya (gf)"),
     "saas":    dict(skin="#D9A06F", hair="#9C9C9C", shirt="#8E1B3A", name="Serial saas", style="amma"),
+    "thatha":  dict(skin="#C68A5C", hair="#EDEDED", shirt="#F3EEE2", name="Thatha (grandpa)"),
+    "ammamma": dict(skin="#C98A5E", hair="#D8D8D8", shirt="#7B4FA0", name="Ammamma (grandma)"),
+    "groom":   dict(skin="#D49A6A", hair="#1E1A1A", shirt="#F2E2B6", name="young Thatha", style="hero", outfit="groom"),
+    "bride":   dict(skin="#D29466", hair="#1A1414", shirt="#C62839", name="young Ammamma", style="amma", outfit="bride"),
 }
+def outfit(who): return CAST[who].get("outfit", style(who))
 def style(who): return CAST[who].get("style", who)
 
 def ink(c, w=LW):
@@ -47,7 +52,7 @@ def head_path(c):
 
 # ---------------- body ----------------
 def torso(c, who):
-    p_who = who; who = style(who)
+    p_who = who; who = outfit(who)
     p = CAST[p_who]
     def body_path():
         c.new_path()
@@ -83,6 +88,35 @@ def torso(c, who):
         c.set_source_rgba(*hexc("#F5C542")); c.set_line_width(8); c.stroke()
         for k in range(5):
             c.arc(40 + k * 16, 170 - k * 12, 3, 0, 2 * math.pi); c.set_source_rgba(*hexc("#F5C542")); c.fill()
+    elif who == "thatha":
+        c.move_to(-30, 92); c.line_to(0, 118); c.line_to(30, 92); ink(c, 4)              # kurta neckline
+        c.move_to(0, 118); c.line_to(0, 210); ink(c, 3)
+        for k in range(3): c.arc(0, 136 + k * 22, 4, 0, 2 * math.pi); c.set_source_rgba(*hexc("#B89A6A")); c.fill()
+        c.move_to(-158, 230); c.curve_to(-140, 150, -110, 110, -60, 96); c.line_to(-20, 104)   # shawl over one shoulder
+        c.curve_to(-60, 140, -80, 190, -86, 230); c.close_path(); fill_ink(c, hexc("#8A5A3C"), 5)
+        c.move_to(-130, 228); c.curve_to(-112, 160, -86, 124, -50, 106); c.set_source_rgba(*hexc("#D9B36A")); c.set_line_width(5); c.stroke()
+    elif who == "ammamma":
+        c.move_to(-46, 92); c.curve_to(-20, 120, 20, 120, 46, 92); ink(c, 4)
+        c.move_to(-30, 230); c.curve_to(10, 160, 50, 110, 80, 98); c.line_to(130, 120)
+        c.curve_to(110, 170, 80, 210, 60, 230); c.close_path(); fill_ink(c, hexc("#C9A3E0"), 5)
+        c.move_to(-14, 230); c.curve_to(22, 168, 60, 120, 92, 104)
+        c.set_source_rgba(*hexc("#E8C15A")); c.set_line_width(7); c.stroke()
+    elif who == "groom":
+        rrect(c, -36, 84, 72, 26, 8); fill_ink(c, hexc("#E8D29A"), 4)                       # mandarin collar
+        c.move_to(0, 110); c.line_to(0, 230); ink(c, 3)
+        for k in range(4): c.arc(0, 128 + k * 26, 5, 0, 2 * math.pi); fill_ink(c, hexc("#E0B040"), 2)
+        c.move_to(-120, 118); c.curve_to(-60, 210, 60, 210, 120, 118)                         # marigold garland
+        c.set_source_rgba(*hexc("#F39C12")); c.set_line_width(22); c.stroke()
+        for k in range(13):
+            a = math.pi * (0.1 + 0.8 * k / 12); gx, gy = -120 + 240 * k / 12, 118 + 70 * math.sin(math.pi * k / 12)
+            c.arc(gx, gy, 9, 0, 2 * math.pi); c.set_source_rgba(*hexc("#FFB300" if k % 2 else "#F57C00")); c.fill()
+    elif who == "bride":
+        c.move_to(-46, 92); c.curve_to(-20, 120, 20, 120, 46, 92); ink(c, 4)
+        c.move_to(-30, 230); c.curve_to(10, 160, 50, 110, 80, 98); c.line_to(130, 120)
+        c.curve_to(110, 170, 80, 210, 60, 230); c.close_path(); fill_ink(c, hexc("#A51D2D"), 5)
+        c.move_to(-14, 230); c.curve_to(22, 168, 60, 120, 92, 104); c.set_source_rgba(*hexc("#F5C542")); c.set_line_width(9); c.stroke()
+        c.move_to(-40, 98); c.curve_to(-20, 140, 20, 140, 40, 98); c.set_source_rgba(*hexc("#F5C542")); c.set_line_width(6); c.stroke()   # necklace
+        for k in range(7): c.arc(-30 + k * 10, 120 + 10 * math.sin(math.pi * k / 6), 4, 0, 2 * math.pi); c.set_source_rgba(*hexc("#F5C542")); c.fill()
     elif who == "gf":
         c.move_to(-36, 92); c.curve_to(-20, 140, 20, 140, 36, 92); ink(c, 4)
         c.move_to(-36, 92); c.curve_to(-20, 140, 20, 140, 36, 92); c.close_path()
@@ -99,6 +133,9 @@ def hair_back(c, who, t):
         sway = 4 * math.sin(t * 2)
         c.move_to(-86, -40); c.curve_to(-120, 40, -118, 140, -100 + sway, 190)
         c.line_to(100 + sway, 190); c.curve_to(118, 140, 120, 40, 86, -40); c.close_path(); fill_ink(c, col)
+    elif who == "ammamma":
+        ellipse(c, 70, -88, 40, 36); fill_ink(c, col)
+        c.move_to(44, -100); c.curve_to(60, -84, 80, -84, 96, -96); c.set_source_rgba(0, 0, 0, 0.18); c.set_line_width(3); c.stroke()
     elif who == "amma":
         ellipse(c, 70, -90, 42, 38); fill_ink(c, col)          # bun
         for k in range(7):                                    # jasmine string
@@ -129,6 +166,22 @@ def hair_front(c, who, t):
         c.curve_to(50, -110, 96, -80, 92, 0)
         c.curve_to(80, -50, 40, -74, 0, -74); c.curve_to(-40, -74, -80, -50, -92, 0); c.close_path(); fill_ink(c, col)
         c.move_to(0, -106); c.line_to(0, -76); c.set_source_rgba(*hexc("#C0392B")); c.set_line_width(4); c.stroke()  # sindoor parting
+    elif who == "thatha":
+        for sgn in (-1, 1):   # white side hair
+            c.move_to(sgn * 86, -54); c.curve_to(sgn * 104, -30, sgn * 102, 6, sgn * 88, 30)
+            c.curve_to(sgn * 80, 0, sgn * 76, -30, sgn * 86, -54); c.close_path(); fill_ink(c, col, 4)
+        for k in range(5):    # a few thin strands on top
+            x0 = -30 + k * 15
+            c.move_to(x0, -100); c.curve_to(x0 + 6, -112, x0 + 14, -112, x0 + 18, -102)
+        c.set_source_rgba(*INK); c.set_line_width(3); c.stroke()
+        c.move_to(-46, -84); c.curve_to(-24, -96, 6, -96, 22, -88); c.set_source_rgba(1, 1, 1, 0.35); c.set_line_width(7); c.stroke()
+    elif who == "ammamma":
+        c.move_to(-92, 0); c.curve_to(-96, -80, -50, -110, 0, -108)
+        c.curve_to(50, -110, 96, -80, 92, 0)
+        c.curve_to(80, -50, 40, -74, 0, -74); c.curve_to(-40, -74, -80, -50, -92, 0); c.close_path(); fill_ink(c, col)
+        c.set_source_rgba(0, 0, 0, 0.15); c.set_line_width(3)
+        for k in range(3): c.move_to(-70 + k * 22, -40 - k * 10); c.curve_to(-50 + k * 20, -80, -10, -96, 0, -100); c.stroke()
+        c.move_to(0, -106); c.line_to(0, -76); c.set_source_rgba(0, 0, 0, 0.3); c.set_line_width(3); c.stroke()
     elif who == "gf":
         c.move_to(-92, 10); c.curve_to(-100, -80, -50, -116, 6, -114)
         c.curve_to(60, -112, 98, -80, 92, 10)
@@ -151,8 +204,13 @@ def brows(c, expr, who):
             c.move_to(x + 20 * s, -44); c.line_to(x - 16 * s, -60)
         elif expr == "shock":
             c.move_to(x - 18, -66); c.curve_to(x - 6, -78, x + 6, -78, x + 18, -66)
-        elif expr == "happy":
+        elif expr in ("happy", "shy"):
             c.move_to(x - 18, -50); c.curve_to(x - 6, -60, x + 6, -60, x + 18, -50)
+        elif expr == "teary":
+            c.move_to(x + 20 * s, -46); c.curve_to(x + 4 * s, -52, x - 8 * s, -56, x - 16 * s, -58)
+        elif expr == "confused":
+            if s < 0: c.move_to(x - 18, -62); c.curve_to(x - 6, -76, x + 6, -76, x + 18, -64)
+            else: c.move_to(x - 18, -44); c.line_to(x + 18, -48)
         else:
             c.move_to(x - 18, -46); c.curve_to(x - 6, -52, x + 6, -52, x + 18, -46)
         c.set_source_rgba(*INK); c.set_line_width(w); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke()
@@ -167,17 +225,25 @@ def eyes(c, expr, look, who):
             c.move_to(x - 16, y + 4); c.curve_to(x - 8, y - 14, x + 8, y - 14, x + 16, y + 4)
             c.set_source_rgba(*INK); c.set_line_width(7); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke()
             continue
+        if expr == "shy":        # relaxed, looking down
+            c.move_to(x - 15, y - 2); c.curve_to(x - 8, y + 10, x + 8, y + 10, x + 15, y - 2)
+            c.set_source_rgba(*INK); c.set_line_width(6); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke()
+            continue
         if expr == "cry":        # > <
             c.move_to(x - 14 * s, y - 10); c.line_to(x + 10 * s, y); c.line_to(x - 14 * s, y + 10)
             c.set_source_rgba(*INK); c.set_line_width(7); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke()
             continue
         rx, ry = (20, 27) if expr == "shock" else (17, 22)
         ellipse(c, x, y, rx, ry); fill_ink(c, (1, 1, 1, 1), 4)
-        pr = 5 if expr == "shock" else 10
+        pr = 5 if expr == "shock" else (8 if expr == "confused" else 10)
         px, py = x + lx * 0.5, y + ly * 0.5 + 2
         c.arc(px, py, pr, 0, 2 * math.pi); c.set_source_rgba(*INK); c.fill()
         if expr != "shock":
             c.arc(px - 3, py - 4, 3.2, 0, 2 * math.pi); c.set_source_rgba(1, 1, 1, 1); c.fill()
+        if expr == "teary":      # glossy eyes + a line of water on the lower lid
+            c.arc(px + 3, py + 4, 2.2, 0, 2 * math.pi); c.set_source_rgba(1, 1, 1, 1); c.fill()
+            c.save(); ellipse(c, x, y, rx, ry); c.clip()
+            ellipse(c, x, y + ry - 3, rx, 6); c.set_source_rgba(*hexc("#7CC8F5", 0.8)); c.fill(); c.restore()
         if expr == "angry":      # heavy, slanted upper lid
             c.save(); ellipse(c, x, y, rx + 3, ry + 3); c.clip()
             inner, outer = (y - 2, y - 14)
@@ -205,6 +271,16 @@ def mouth(c, expr, t):
         c.rectangle(-36, y - 10, 72, 10); c.set_source_rgba(1, 1, 1, 1); c.fill(); c.restore()
     elif expr == "shock":
         ellipse(c, 0, y + 10, 16, 24 + 2 * math.sin(t * 9)); fill_ink(c, hexc("#7A1F2B"), 5)
+    elif expr in ("smile", "teary"):
+        q = 1.2 * math.sin(t * 13) if expr == "teary" else 0
+        c.move_to(-28, y - 4); c.curve_to(-12, y + 16 + q, 12, y + 16 - q, 28, y - 4)
+        c.set_source_rgba(*INK); c.set_line_width(5.5); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke(); c.set_line_cap(cairo.LINE_CAP_BUTT)
+    elif expr == "shy":
+        c.move_to(-16, y + 2); c.curve_to(-6, y + 12, 6, y + 12, 16, y + 2)
+        c.set_source_rgba(*INK); c.set_line_width(5); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke(); c.set_line_cap(cairo.LINE_CAP_BUTT)
+    elif expr == "confused":
+        c.move_to(-16, y + 6); c.curve_to(-8, y, -2, y + 10, 6, y + 4); c.curve_to(10, y + 1, 14, y + 4, 16, y + 6)
+        c.set_source_rgba(*INK); c.set_line_width(5); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke(); c.set_line_cap(cairo.LINE_CAP_BUTT)
     elif expr == "angry":
         rrect(c, -34, y - 6, 68, 28, 8); fill_ink(c, (1, 1, 1, 1), 5)
         c.move_to(-34, y + 8); c.line_to(34, y + 8)
@@ -233,6 +309,35 @@ def extras(c, who, expr, t):
     if who == "gf":
         for s in (-1, 1):
             ellipse(c, 88 * s, 30, 5, 5); fill_ink(c, hexc("#FFFFFF"), 2)
+    if who in ("thatha", "ammamma"):   # age lines
+        c.set_source_rgba(*INK); c.set_line_width(3); c.set_line_cap(cairo.LINE_CAP_ROUND)
+        for k in range(3):
+            c.move_to(-34 + k * 4, -70 - k * 9); c.curve_to(-10, -76 - k * 9, 10, -76 - k * 9, 34 - k * 4, -70 - k * 9)
+        for sgn in (-1, 1):
+            for k in range(2): c.move_to(sgn * 60, -18 + k * 10); c.line_to(sgn * 72, -22 + k * 14)
+            c.move_to(sgn * 22, 34); c.curve_to(sgn * 34, 46, sgn * 36, 56, sgn * 32, 66)
+        c.stroke(); c.set_line_cap(cairo.LINE_CAP_BUTT)
+    if who == "thatha":
+        for sgn in (-1, 1):   # round glasses
+            c.arc(36 * sgn, -12, 27, 0, 2 * math.pi); c.set_source_rgba(1, 1, 1, 0.12); c.fill_preserve()
+            c.set_source_rgba(*hexc("#5A4030")); c.set_line_width(4.5); c.stroke()
+        c.move_to(-9, -14); c.curve_to(-4, -20, 4, -20, 9, -14); c.set_source_rgba(*hexc("#5A4030")); c.set_line_width(4); c.stroke()
+        c.move_to(0, 40); c.curve_to(-14, 30, -40, 34, -46, 52); c.curve_to(-30, 46, -14, 48, 0, 46)   # white mustache
+        c.curve_to(14, 48, 30, 46, 46, 52); c.curve_to(40, 34, 14, 30, 0, 40); c.close_path(); fill_ink(c, hexc("#F2F2F2"), 3)
+    if who == "ammamma":
+        ellipse(c, 0, -50, 6, 6); c.set_source_rgba(*hexc("#B3261E")); c.fill()
+        for sgn in (-1, 1):
+            ellipse(c, 90 * sgn, 34, 6, 6); fill_ink(c, hexc("#E8C15A"), 3)
+    if expr in ("shy", "teary"):
+        for sgn in (-1, 1):
+            ellipse(c, 54 * sgn, 30, 17, 9); c.set_source_rgba(1, 0.35, 0.4, 0.4); c.fill()
+    if expr == "teary":
+        for sgn in (-1, 1):
+            x = 36 * sgn + 10 * sgn
+            p = (t * 0.45 + (0.5 if sgn > 0 else 0)) % 1
+            c.move_to(x, 8); c.curve_to(x + 2, 30, x - 2, 50, x + 1, 8 + 70 * p)
+            c.set_source_rgba(*hexc("#7CC8F5", 0.7)); c.set_line_width(5); c.stroke()
+            ellipse(c, x + 1, 10 + 70 * p, 5, 7); c.set_source_rgba(*hexc("#7CC8F5", 0.9 * (1 - p * 0.5))); c.fill()
     if expr in ("happy",) or who == "gf":
         for s in (-1, 1):
             ellipse(c, 54 * s, 28, 16, 9); c.set_source_rgba(1, 0.35, 0.4, 0.35); c.fill()
