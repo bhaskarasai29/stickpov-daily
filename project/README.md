@@ -5,6 +5,7 @@ Handoff doc for continuing the daily stick-figure comedy reels in a new chat.
 ## Page identity
 - Planned handle: **@stickpov.daily** (not confirmed as available yet; if the handle changes, update `reel/watermark.png` and the end cards in `render3.py` / `render4.py`)
 - Name field: `Stick POV | Daily Relatable Memes`
+- Channel identity (Nov 30): comedy + tech + learning + funny, for everyone (IT and non-IT). Suggested bio: `POV: it's literally your life 💀 / Comedy • Tech made simple • Daily life / New stick figure reel every day 🎬 / Tag someone who needs to see this 👇`
 - Bio:
   ```
   POV: it's literally your life 💀
@@ -38,6 +39,8 @@ Used no-dialogue comedy ideas (manual upload, music + SFX + labels only, owner's
 Other queued ideas: rm -rf in prod (junior), client "small change", relatives asking salary, saree shop "5 mins", dad finds the report card.
 Love ideas: she says "I'm fine" (she is NOT fine), "where are you?" 12 calls in 5 mins, forgot the anniversary, first date bill split, couple fight over what to eat ("anything" → rejects everything).
 Breakup ideas: ex texts "hey" at 2 AM, breakup but still sharing the OTT password, sad-song playlist mode + rain, changing status to single → mom starts marriage talk the same day, returning gifts one by one.
+Everyday life ideas: bank "server down" + token 147 while the display shows 12, "lunch 1-2 PM" sign at 1:05, kirana "no change, take a chocolate", vegetable market bargaining + free coriander demand, mall parking costs more than the shopping, "SALE up to 70%" (only one item), auto anna "meter kadu, 200 fix" vs Google Maps, tatkal booking sold out at 10:00:01, govt office "come tomorrow with xerox".
+Smart-life tech ideas (learning): you never need a UPI PIN to RECEIVE money (collect-request scam), bank never asks OTP on call, "Hi mom, new number" WhatsApp scam, fake payment screenshot at the shop (check the soundbox/app), phone storage full of good-morning images, password 123456, public Wi-Fi banking, too-good-to-be-true job offer on Telegram.
 
 ## Posting (automatic)
 - Instagram @stickpov.daily is connected through the Windsor.ai for Social Media connector (connector `instagram`, account `17841415191097785`, action `create_video_post`, then `create_comment` for the question).
