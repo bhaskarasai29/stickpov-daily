@@ -24,6 +24,7 @@ Goal: a **new reel every single day**. Make the reels for the coming **Saturday 
 - Upbeat music the whole way (`pop_groove` / `groove` in synth.py), SFX on every action (pops, whooshes, boings, thuds, record scratches), camera shake or zoom punch on each punchline.
 - Big exaggerated faces and reactions, fast walks, bright colors; escalate the joke 2–3 times, then land a twist in the last 3 s before a short (≤3 s) end card.
 - **Follow-worthy page (owner's #1 goal):** a visitor who opens the profile must instantly want to follow. So: (1) recurring characters with names and personalities (hero, amma, manager, Priya, Rahul, pod & K8s captain...) so people come back for them; (2) series labels on the cover/caption ("Tech as People #2", "Explaining tech to Amma #3", "Everyday life: Bank #1") and "Part 2?" teasers when a story can continue; (3) every reel gives something: a laugh, a feel, or a useful tip; (4) end card always says why to follow ("New reel every day: comedy + tech made simple"); (5) never two similar-looking covers in a row.
+- **Analytics learnings (Nov 30, first 4 reels):** average watch time is only 7–10 s (37–46% of the reel), so people leave early. Use a **cold open**: the first 1–1.5 s shows the funniest/most shocking moment from later (flash-forward), then "8 HOURS EARLIER..." and the story. The emotional mood reel got the most reach + shares; the niche Terraform reel the least. So: universal emotion/relatable first, tech wrapped in everyday comedy, and a "send this to..." reason in every reel. Check the latest numbers with Windsor `get_data` (media_views, media_reach, media_shares, media_saved, media_reel_avg_watch_time) at the start of each weekly run and say in the preview message which formats are winning.
 - Emotion roller-coaster in EVERY reel (owner's rule: no reel may feel flat): at least 3–4 clearly different emotions, e.g. happy/excited → shock → angry (steam, red flash, shouting) → crying/despair → funny twist or sweet relief. Show each with big face changes (`joy`, `shock`, `angry`, `cry`, `tired`, `smirk`...), a music/color shift and a matching SFX. Plan the emotion beats before writing lines.
 - Emotional voices: every line gets an emotion tag and the matching voice chain from README "Emotional voices". Love/breakup reels need at least one real heartfelt beat (sad + sincere + sweet) before the comic twist, like `reels/sample-love1-im-fine.mp4`.
 - Profile grid must look fun at a glance: every cover (thumb_offset) shows a big expressive face plus a readable bubble/banner, and consecutive reels use different dominant colors/sets so the grid never looks repetitive.
@@ -67,7 +68,7 @@ Steps:
 Do not post, edit or delete anything else.
 ```
 
-Captions: hook line + 1–3 short lines + CTA ("Tag ... 👇") + 10–15 hashtags, always `#stickpov`, written as plain `#tags` (no brackets or lists).
+Captions: hook line + 1–3 short lines + CTA ("Tag ... 👇" / "Send this to...") + **max 5 hashtags** (Instagram's limit since Dec 2025): `#stickpov` + 2 topic tags + 2 broad tags (e.g. `#relatable #comedyreels`), written as plain `#tags`.
 
 ## 7. Finish
 - Add the scheduled posts to the posting log in README, push, and send the owner a short summary.
