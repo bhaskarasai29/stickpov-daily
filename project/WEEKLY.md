@@ -20,9 +20,10 @@ Goal: a **new reel every single day**. Make the reels for the coming **Saturday 
 
 ## Energy rules (owner: videos must be crazy good and attractive, "picheki povali")
 - Hook in the first second: caption + a sound hit + motion. No slow intros. The first frame must already be funny or intriguing.
-- Length 15–30 s (30 is fine when the story needs it). Something new on screen every 1.5–2 s: a bubble, banner, pop, cut, zoom or reaction.
+- Length 15–40 s (owner: up to 40 s is fine when the content is strong; never pad). Something new on screen every 1.5–2 s: a bubble, banner, pop, cut, zoom or reaction.
 - Upbeat music the whole way (`pop_groove` / `groove` in synth.py), SFX on every action (pops, whooshes, boings, thuds, record scratches), camera shake or zoom punch on each punchline.
 - Big exaggerated faces and reactions, fast walks, bright colors; escalate the joke 2–3 times, then land a twist in the last 3 s before a short (≤3 s) end card.
+- **Follow-worthy page (owner's #1 goal):** a visitor who opens the profile must instantly want to follow. So: (1) recurring characters with names and personalities (hero, amma, manager, Priya, Rahul, pod & K8s captain...) so people come back for them; (2) series labels on the cover/caption ("Tech as People #2", "Explaining tech to Amma #3", "Everyday life: Bank #1") and "Part 2?" teasers when a story can continue; (3) every reel gives something: a laugh, a feel, or a useful tip; (4) end card always says why to follow ("New reel every day: comedy + tech made simple"); (5) never two similar-looking covers in a row.
 - Emotion roller-coaster in EVERY reel (owner's rule: no reel may feel flat): at least 3–4 clearly different emotions, e.g. happy/excited → shock → angry (steam, red flash, shouting) → crying/despair → funny twist or sweet relief. Show each with big face changes (`joy`, `shock`, `angry`, `cry`, `tired`, `smirk`...), a music/color shift and a matching SFX. Plan the emotion beats before writing lines.
 - Emotional voices: every line gets an emotion tag and the matching voice chain from README "Emotional voices". Love/breakup reels need at least one real heartfelt beat (sad + sincere + sweet) before the comic twist, like `reels/sample-love1-im-fine.mp4`.
 - Profile grid must look fun at a glance: every cover (thumb_offset) shows a big expressive face plus a readable bubble/banner, and consecutive reels use different dominant colors/sets so the grid never looks repetitive.
@@ -36,7 +37,7 @@ Goal: a **new reel every single day**. Make the reels for the coming **Saturday 
 - Follow "How to build a reel" in README. New reel = new `reel/renderN.py` + `reel/audioN.py` (use `synth.py`) + `tts/linesN.txt` and `tts/linesN_ipa.txt`.
 - Voices: write espeak-style IPA by hand and run `tts/piper_ort.py`; apply the voice's ffmpeg settings from README, always with `ffmpeg -nostdin` inside loops. Measure the WAV lengths and fit the timeline to them.
 - Check stills on a contact sheet before the full render; check a few frames of the final MP4.
-- 720×1280, 30 fps, 15–30 s, watermark overlay at 267:166, CRF 18, AAC 192k.
+- 720×1280, 30 fps, 15–40 s, watermark overlay at 267:166, CRF 18, AAC 192k.
 - Output: `reels/YYYYMMDD-<slug>.mp4` (date = planned post date).
 
 ## 5. Get approval
