@@ -30,6 +30,7 @@ Goal: a **new reel every single day**. Make the reels for the coming **Saturday 
 - Relatable first: everyday Indian office/family/friends moments people instantly tag friends in.
 - Cover frame: pick the funniest, most readable frame and pass its time as `thumb_offset` (milliseconds) in the post params.
 - Dead-air check: `python3 reel/qa_dead.py <video>` must report liveliness 100% (no stretch ≥1.5 s where nothing changes). Fix any dead stretch with motion/gags, e.g. with `reel/punch.py` overlays (see punch1/5/6/8.py).
+- Scorecard (owner: "followers should feel it's great content"): rate every reel /10 on hook, joke density, emotion arc, twist/punchline, understandable for non-IT viewers. Anything under 8 gets reworked before preview (add a twist scene with `reel/splice.py` like tech2_v4/day1_v3/off3_v3, more gags, tighter pacing). Every reel ends with a twist, never on a flat or sad note alone.
 - Quality gate before sending previews: watch the contact sheet + a few frames of every reel and score it honestly (hook, pace, punchline, polish). Rework anything that feels slow or flat; don't send a reel you wouldn't share yourself.
 
 ## 4. Build each reel (one at a time)
