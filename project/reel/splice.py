@@ -21,10 +21,10 @@ class Mix:
             if f.getnchannels() == 2: a = a.reshape(-1, 2).mean(axis=1)
         return a / max(1e-6, np.max(np.abs(a))) * gain
 
-def build_audio(base_mp4, T0, L, extra_fn, out_wav):
+def build_audio(base_mp4, T0, L, extra_fn, out_wav, drop_tail=False):
     base = decode_audio(base_mp4)
     i0 = int(T0 * SR); gap = int(L * SR)
-    out = np.concatenate([base[:i0], np.zeros(gap), base[i0:]])
+    out = np.concatenate([base[:i0], np.zeros(gap), base[i0:] if not drop_tail else np.zeros(0)])
     m = Mix(len(out)); m.buf[:] = out
     fade = int(0.08 * SR)
     m.buf[i0 - fade:i0] *= np.linspace(1, 0.35, fade)                    # soften the cut into the scene
