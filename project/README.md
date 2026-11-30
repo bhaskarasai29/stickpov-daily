@@ -32,7 +32,7 @@ Handoff doc for continuing the daily stick-figure comedy reels in a new chat.
 
 **(Done in Tech2)** the Tech1 end card teased *"NEXT REEL: AWS on your laptop... for FREE? 🤯"*, so the next tech reel must cover the **AWS Emulator** (free, open-source local AWS emulator written in Rust, announced Nov 2026). Re-verify the facts before building it.
 
-Used ideas: guest already ate, 5 mins away, standup 2 mins, she says "I'm fine" (don't repeat).
+Used ideas: guest already ate, 5 mins away, standup 2 mins, she says "I'm fine", Kubernetes won't let the pod rest (don't repeat).
 Used mood ideas (manual-upload mood reels, made via the "mood reel" keyword): two coffees out of habit, last voice note at the rainy bus stop.
 Used no-dialogue comedy ideas (manual upload, music + SFX + labels only, owner's reference style): salary day (RENT/EMI/CREDIT CARD arms grab the pile), amma vs the TV remote (comic cast).
 Other queued ideas: rm -rf in prod (junior), client "small change", relatives asking salary, saree shop "5 mins", dad finds the report card.
@@ -94,9 +94,11 @@ Pair every emotional beat with visuals + music: sad = desaturated sky, rain, vig
 - `reel/render12.py`: Mood reel "last voice note" (rainy night bus stop, tube light, phone card with a playing voice-note waveform, last bus passes). `audio12.py`. Video `reels/20261129-mood2-last-voice-note.mp4` (not committed)
 - `reel/comic.py`: comic-art cast (Ravi hero, Boss, Amma, Priya gf, serial saas): `draw_bust(c, who, expr, t, look)` with exprs neutral/happy/shock/angry/cry, `hand(...)` with remote/chappal/phone props. Sheet: `comic_sheet.py` -> `docs/comic_cast_sheet.png`
 - `reel/render13.py`: Comic-strip reel "Amma vs the TV remote" (two panels per page, page flips, SFX lettering in Anton, DHAN DHAN zoom). `audio13.py`. Video `reels/20261129-comic1-amma-remote.mp4` (not committed)
+- `reel/render_k8s.py`: "Tech as people" sketch "Kubernetes won't let your pod rest": datacenter set, pod character (`draw_pod`), Kubernetes captain (blue body, captain cap, RESTART remote), restart counter, CrashLoopBackOff chips, terminal card, clone pods. `audio_k8s.py`, voices `tts/lines_k8s*.txt` (`kp*`, `kk*`, `kd*`, `kn1`). Voices: pod `*1.5, atempo=1/1.3`; K8s `*0.86, atempo=1.08`. Sample: `reels/sample-techppl1-k8s-pod-rest.mp4`
 - `reel/render9.py`: Love reel "I'm fine" (sunset park bench set, girlfriend character: `hair="ponytail"`, `blush`, pink top, no tie; storm cloud, FINE-O-METER, snow/freeze, fire). Sample video: `reels/sample-love1-im-fine.mp4`
 - `reel/render7.py` (friends/cinema set, notifications, MEANWHILE insets), `reel/render8.py` (office standup)
 - `tts/linesN.txt`: voice lines (`name|length_scale|voice|text`) and the generated WAVs
+- **Naming rule (several chats/sessions work in this repo):** before adding a script or voice file, check the name is not already in the repo (`git ls-files`). Use a unique prefix per reel for voice WAVs (e.g. `kp1`, `ls1`) and descriptive script names (`render_<slug>.py`), never reuse `renderN.py`/`audioN.py`/`s1.wav`-style names that exist. Always `git pull --rebase` before pushing and never overwrite another session's files.
 
 ## How to build a reel
 ```

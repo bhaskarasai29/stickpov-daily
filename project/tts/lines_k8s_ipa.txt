@@ -1,0 +1,13 @@
+kp1|1.2|pod|sad|aɪ kˈænt... aɪm kɹˈæʃɪŋ.
+kk1|0.95|k8s|plain|ɹiːstˈɑːɹɾɪŋ juː.
+kp2|1.05|pod|sad|nˈoʊ! plˈiːz... lˈɛt mˌiː ɹˈɛst.
+kk2|1.05|k8s|cold|ɹiːstˈɑːɹɾɪŋ.
+kk3|0.95|k8s|plain|fˈaɪn. aɪl dʒˈʌst wˈeɪt ɐ lˈɪɾəl lˈɑːŋɡɚɹ ˈiːtʃ tˈaɪm.
+kp3|0.9|pod|angry|juː nˈɛvɚ lˈɛt mˌiː dˈaɪ!
+kk4|1.0|k8s|sincere|aɪm kˌuːbɚnˈɛɾiːz. aɪ nˈɛvɚ ɡˈɪv ˈʌp.
+kd1|0.95|dev|nervous|wˈaɪ dʌz ɪt kˈiːp kɹˈæʃɪŋ?
+kd2|1.05|dev|nervous|ˈoʊ... aɪ fɚɡˈɑːt ðə pˈæswɜːd.
+kp4|1.1|pod|sweet|aɪ fˈiːl... ɐlˈaɪv!
+kp5|0.9|pod|panic|hˈuː ɑːɹ ˈɔːl ðiːz ɡˈaɪz?!
+kk6|1.1|k8s|sweet|jʊɹ bɹˈʌðɚz.
+kn1|1.0|nar|plain|kˌuːbɚnˈɛɾiːz nˈɛvɚ lˈɛts juː ɹˈɛst. tˈæɡ jʊɹ dˈɛvɑːps fɹˈɛnd!

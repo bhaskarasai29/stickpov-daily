@@ -12,7 +12,7 @@ Goal: a **new reel every single day**. Make the reels for the coming **Saturday 
 - Check what is already posted (Windsor.ai for Social Media `get_data`, connector `instagram`, fields `media_id, media_caption, media_permalink, timestamp`, `date_preset` `last_30dT`) and what is already scheduled (`list_triggers`, names start with `Stick POV: post`). Skip dates that already have a post scheduled.
 
 ## 3. Pick the ideas
-- Weekly mix (7 reels): Family ×2, Love ×1, Breakup ×1, Office ×1, Friends ×1, Tech or Trending ×1 (alternate weeks; tech = comedy + real update). All in English (no Telugu-voice reels).
+- Weekly mix (7 reels): Family ×2, Love ×1, Breakup ×1, Office ×1, Friends ×1, Tech ×1, alternating between two formats: (a) **Tech as people**: tools/concepts as characters with personalities (like `reels/sample-techppl1-k8s-pod-rest.mp4`: Kubernetes captain keeps restarting a tired pod), and (b) **Explaining tech to Amma**: the dev explains one concept to amma with an Indian kitchen analogy on a whiteboard (API = hotel waiter, Docker = tiffin box, Kubernetes = wedding caterer, cache = fridge leftovers, DNS = phone contacts, load balancer = toll lanes, CI/CD = dosa line, AI agents = intern), amma's counter-questions and a punchline. Both: 25–35 s, the concept explained correctly (fact-check), a practical tip on the end card, emotion roller-coaster + twist. All in English (no Telugu-voice reels).
 - Love & breakup reels: clean, relatable couple comedy (PG, no explicit content, no real people). Keep the emotion roller-coaster: cute → jealous/angry → heartbroken → funny twist. Use a girlfriend character (add a `hair="ponytail"` style or similar to draw_char, bright top, no tie) and the hero; for breakups mix sad music + fake-dramatic rain/violin moments with a comic payoff.
 - Take ideas from the queue in README and add fresh ones. Never repeat a "Used ideas" entry.
 - Tech reel: search the web for a real DevOps/cloud update from the last couple of weeks and verify every fact against the official docs or announcement before building. Put only verified facts on screen and in the caption.
@@ -31,6 +31,7 @@ Goal: a **new reel every single day**. Make the reels for the coming **Saturday 
 - Quality gate before sending previews: watch the contact sheet + a few frames of every reel and score it honestly (hook, pace, punchline, polish). Rework anything that feels slow or flat; don't send a reel you wouldn't share yourself.
 
 ## 4. Build each reel (one at a time)
+- Follow the naming rule in README (unique script and voice names; other sessions push to this repo too).
 - Follow "How to build a reel" in README. New reel = new `reel/renderN.py` + `reel/audioN.py` (use `synth.py`) + `tts/linesN.txt` and `tts/linesN_ipa.txt`.
 - Voices: write espeak-style IPA by hand and run `tts/piper_ort.py`; apply the voice's ffmpeg settings from README, always with `ffmpeg -nostdin` inside loops. Measure the WAV lengths and fit the timeline to them.
 - Check stills on a contact sheet before the full render; check a few frames of the final MP4.

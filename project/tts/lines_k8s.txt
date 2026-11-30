@@ -1,0 +1,13 @@
+kp1|1.2|pod|sad|I can't... I'm crashing.
+kk1|0.95|k8s|plain|Restarting you.
+kp2|1.05|pod|sad|No! Please... let me rest.
+kk2|1.05|k8s|cold|Restarting.
+kk3|0.95|k8s|plain|Fine. I'll just wait a little longer each time.
+kp3|0.9|pod|angry|You never let me die!
+kk4|1.0|k8s|sincere|I'm Kubernetes. I never give up.
+kd1|0.95|dev|nervous|Why does it keep crashing?
+kd2|1.05|dev|nervous|Oh... I forgot the password.
+kp4|1.1|pod|sweet|I feel... alive!
+kp5|0.9|pod|panic|Who are all these guys?!
+kk6|1.1|k8s|sweet|Your brothers.
+kn1|1.0|nar|plain|Kubernetes never lets you rest. Tag your DevOps friend!
