@@ -3,8 +3,8 @@
 Goal: a **new reel every single day**. Make the reels for the coming **Saturday → Friday** (7 days, exactly one per day, no gaps), get the owner's OK, then schedule them on Instagram. Nothing gets posted without the owner's approval. Talk to the owner in Tenglish (Telugu + English mix); videos stay in English.
 
 ## 1. Setup
-1. Attach the repo with `add_repo` (owner `kudipudirk`, repo `stickpov-reels`, access `push`), then clone it to `/home/claude/stickpov-reels` as the tool result says.
-2. `cd /home/claude/stickpov-reels/project && bash setup.sh`. If `pip install` is refused, that's fine: the voice runs through `tts/piper_ort.py` (onnxruntime). Check that `tts/en-us-ryan-high.onnx` exists after setup.
+1. Attach the repo with `add_repo` (owner `bhaskarasai29`, repo `stickpov-daily`, access `push`), then clone it to `/home/claude/stickpov-daily` as the tool result says.
+2. `cd /home/claude/stickpov-daily/project && bash setup.sh`. If `pip install` is refused, that's fine: the voice runs through `tts/piper_ort.py` (onnxruntime). Check that `tts/en-us-ryan-high.onnx` exists after setup.
 3. Read `README.md` fully (style guide, characters, voices, idea queue, used ideas, posting log).
 
 ## 2. Work out the dates
@@ -57,15 +57,15 @@ Steps:
 1. Load the Windsor.ai for Social Media tools with ToolSearch (execute_action, get_data, get_fields).
 2. Call execute_action with connector "instagram", account "17841415191097785", action "create_video_post", params:
 {
- "video_url": "https://cdn.jsdelivr.net/gh/kudipudirk/stickpov-reels@<sha>/reels/<file>.mp4",
+ "video_url": "https://cdn.jsdelivr.net/gh/bhaskarasai29/stickpov-daily@<sha>/reels/<file>.mp4",
  "caption": "<caption with hashtags>",
  "thumb_offset": <cover frame in ms>,
  "share_to_feed": true
 }
-3. If step 2 fails because Instagram could not fetch or process the video (download/format/media error), retry ONCE with video_url set to https://raw.githubusercontent.com/kudipudirk/stickpov-reels/<sha>/reels/<file>.mp4. If that also fails, or it fails for any other reason (auth, permissions, rate limit), do not retry further: report the exact error to the owner and stop.
+3. If step 2 fails because Instagram could not fetch or process the video (download/format/media error), retry ONCE with video_url set to https://raw.githubusercontent.com/bhaskarasai29/stickpov-daily/<sha>/reels/<file>.mp4. If that also fails, or it fails for any other reason (auth, permissions, rate limit), do not retry further: report the exact error to the owner and stop.
 4. On success, take the media id from the result and call execute_action with action "create_comment", params {"media_id": "<that id>", "message": "<first comment question>"}. The API cannot pin comments, so ask the owner to pin it in the app.
 5. Get the post link with get_data (fields media_id, media_permalink, timestamp; date_preset "last_3dT") and send the owner a short message: reel name (<file>.mp4), posted time, link, and "first comment pin cheyyandi".
-6. Only if the post succeeded: remove the posted video from the repo to keep it clean (old commits keep a copy, so other scheduled posts are not affected). Attach the repo with add_repo (owner "kudipudirk", repo "stickpov-reels", access "push"), clone it, `git pull --rebase`, `git rm reels/<file>.mp4`, commit "Posted <file>.mp4 to Instagram, removed from reels/", push (if rejected, pull --rebase and push once more). Do not delete or change anything else in the repo. If the post failed, keep the file.
+6. Only if the post succeeded: remove the posted video from the repo to keep it clean (old commits keep a copy, so other scheduled posts are not affected). Attach the repo with add_repo (owner "bhaskarasai29", repo "stickpov-daily", access "push"), clone it, `git pull --rebase`, `git rm reels/<file>.mp4`, commit "Posted <file>.mp4 to Instagram, removed from reels/", push (if rejected, pull --rebase and push once more). Do not delete or change anything else in the repo. If the post failed, keep the file.
 Do not post, edit or delete anything else.
 ```
 
