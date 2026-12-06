@@ -1,0 +1,9 @@
+bk1|0.95|dev|happy|dʒˈʌst wˈʌn smˈɔːl bˈæŋk wˈɜːk. tˈɛn mˈɪnɪts!
+bk2|1.2|clerk|cold|sˈɜːvɚ dˈaʊn.
+bk3|1.15|clerk|cold|lˈʌntʃ tˈaɪm.
+bk4|0.9|dev|angry|aɪ kˈeɪm æt nˈaɪn ˌeɪˈɛm!
+bk5|1.0|clerk|plain|tˈoʊkən wˈʌn fˈɔːɹɾi sˈɛvən!
+bk6|0.95|dev|happy|fˈaɪnəli! hˈɪɹ ɑːɹ maɪ pˈeɪpɚz!
+bk7|1.15|clerk|cold|zˈiəɹɑːks kˈɑːpi?
+bk8|1.15|clerk|plain|sˈɜː... ðɪs ɪz ðə ɹˈɔːŋ bɹˈæntʃ.
+bk9|1.0|dev|panic|nˈoʊ nˈoʊ nˈoʊ nˈoʊ!
