@@ -1,0 +1,9 @@
+ap1|1.0|amma|plain|wˈʌt ɪz ðɪs ˌeɪpˌiːˈaɪ juː tˈɔːk ɐbˌaʊt ˈɔːl dˈeɪ?
+ap2|0.95|dev|happy|ˈʌmə, ɐn ˌeɪpˌiːˈaɪ ɪz lˈaɪk ɐ hoʊtˈɛl wˈeɪɾɚ!
+ap3|0.95|dev|plain|juː ɡˈɪv ðɪ ˈɔːɹdɚ. ðə wˈeɪɾɚ tˈeɪks ɪt tə ðə kˈɪtʃən, ænd bɹˈɪŋz bˈæk jʊɹ fˈuːd.
+ap4|1.0|amma|cute|wˈaɪ nˈɑːt ɡˈoʊ tə ðə kˈɪtʃən maɪsˈɛlf?
+ap5|0.95|dev|nervous|kˈʌstəmɚz kˈænt ˈɛntɚ ðə kˈɪtʃən! ðə wˈeɪɾɚ kˈiːps ɪt sˈeɪf.
+ap6|1.0|amma|happy|ænd ɪf ðə kˈɪtʃən ɪz klˈoʊzd?
+ap7|1.0|dev|plain|ˈɛɹɚ fˈaɪv ˈoʊ θɹˈiː. sˈɜːvɪs ʌnɐvˈeɪləbəl.
+ap8|1.05|amma|cute|sˈoʊ... juː ɑːɹ ɐ wˈeɪɾɚ wɪð ɐ lˈæptɑːp?
+ap9|1.25|dev|sad|jˈɛs, ˈʌmə.
