@@ -1,0 +1,8 @@
+ot1|0.95|scam|plain|həlˈoʊ mˈædəm! kˈɔːlɪŋ fɹʌm jʊɹ bˈæŋk. jʊɹ kˌeɪwˌaɪsˈiː ɪz ɛkspˈaɪɚd!
+ot2|1.0|amma|nervous|ˈaɪjoʊ! wˈʌt tə dˈuː?
+ot3|0.95|scam|happy|dʒˈʌst tˈɛl miː ðɪ ˌoʊtˌiːpˈiː. kwˈɪkli!
+ot4|0.95|amma|cute|ˌoʊtˌiːpˈiː? oʊkˈeɪ... wˈʌn mˈɪnɪt, maɪ dˈoʊsə ɪz bˈɜːnɪŋ!
+ot5|0.9|scam|angry|mˈædəm?! həlˈoʊ?!
+ot6|1.1|amma|sweet|sˈɑːɹi! ˌoʊtˌiːpˈiː ɪz... wˈʌn... nˈaɪn... θɹˈiː... zˈiəɹoʊ.
+ot7|0.9|scam|panic|wˈʌn nˈaɪn θɹˈiː zˈiəɹoʊ?! ðæts ðə sˈaɪbɚ kɹˈaɪm hˈɛlplaɪn!
+ot8|1.0|amma|happy|bˈæŋks nˈɛvɚɹ ˈæsk fɔːɹ ˌoʊtˌiːpˈiː. aɪ ɔːlɹˈɛdi ɹᵻpˈoːɹɾᵻd juː!

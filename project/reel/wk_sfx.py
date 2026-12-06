@@ -67,7 +67,7 @@ def crowd_laugh(t0, d=1.2, g=0.2):
             add(sfx, tone(f * (1 + 0.1 * j), s, "pluck", 0.005, 0.04), t0 + np.random.rand() * d + j * 0.12, g * 0.4)
 
 def cash(t0, g=0.25):
-    add(sfx, tone(note(96), 0.25, "pluck", 0.001, 0.08) + tone(note(100), 0.3, "pluck", 0.001, 0.1), t0, g)
+    add(sfx, tone(note(96), 0.3, "pluck", 0.001, 0.08) + tone(note(100), 0.3, "pluck", 0.001, 0.1), t0, g)
     add(sfx, noise(0.15, 0.03), t0 + 0.05, g * 0.5)
 
 def knock(t0, n=3, g=0.5):
