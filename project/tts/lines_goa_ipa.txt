@@ -1,0 +1,6 @@
+gp1|0.95|dev|happy|ɡˈoʊə tɹˈɪp ɪz ˈɑːn!
+gp2|1.15|dev|sad|sˈɪɹiəsli?!
+gp3|0.9|dev|angry|fˈaɪn! ɹɑːhˈuːl ænd ˈaɪ wɪl ɡˈoʊ!
+gp4|1.1|rahul|nervous|bɹˈoʊ... maɪ mˈɑːm kˈɔːld.
+gp5|0.95|dev|happy|oʊkˈeɪ. sˈoʊloʊ tɹˈɪp ɪt ˈɪz!
+gp6|1.3|dev|plain|hˈʌm... sˈiːn.
