@@ -1,0 +1,7 @@
+sg1|1.25|dev|sad|ɪts ˈoʊvɚ... aɪm sˈɪŋɡəl nˈaʊ.
+sg2|0.95|amma|happy|sˈɪŋɡəl?! vˈɛɹi ɡˈʊd! aɪ fˈaʊnd ɐ ɡˈɜːl!
+sg3|0.95|aunty|happy|ʃiː ɪz ɐ dˈɑːktɚ! ʃiː kˈʊks! ʃiː sˈɪŋz!
+sg4|0.9|dev|panic|ˈʌmə! aɪ dʒˈʌst bɪkˈeɪm sˈɪŋɡəl!
+sg5|1.05|amma|sweet|ɛɡzˈæktli! pˈɜːfɛkt tˈaɪmɪŋ!
+sg6|0.9|dev|panic|stˈeɪɾəs tʃˈeɪndʒd! ɪts kˈɑːmplɪkˌeɪɾɪd!
+sg7|0.9|amma|angry|kˈɑːmplɪkˌeɪɾɪd?! hˈuː ɪz ʃˈiː?!
