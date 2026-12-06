@@ -1,0 +1,8 @@
+rc1|1.0|dev|nervous|oʊkˈeɪ... dʒˈʌst hˈaɪd ɪt. nˈoʊbɑːdi wɪl nˈoʊ.
+rc2|1.15|dad|cold|wˈʌt... ɪz ðˈɪs?
+rc3|0.9|dad|angry|θˈɜːɾi fˈaɪv?! ɪn maɪ tˈaɪm, aɪ ɡɑːt fˈʊl mˈɑːɹks!
+rc4|1.2|dev|sad|sˈɑːɹi dˈæd...
+rc5|1.0|amma|happy|lˈʊk wʌt aɪ fˈaʊnd waɪl klˈiːnɪŋ!
+rc6|0.95|dev|happy|twˈɛlv?! ɪn jˈʊɹ tˈaɪm?!
+rc7|0.95|dad|nervous|hˈuː wˈɑːnts ˈaɪs kɹˈiːm?
+rc8|1.1|amma|sweet|lˈaɪk fˈɑːðɚ, lˈaɪk sˈʌn!

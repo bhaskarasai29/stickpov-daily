@@ -1,0 +1,9 @@
+cl1|0.95|dev|happy|fˈaɪnəli! pɹˈɑːdʒɛkt dˈʌn!
+cl2|1.05|client|sweet|hˈaɪ! dʒˈʌst wˈʌn smˈɔːl tʃˈeɪndʒ.
+cl3|0.95|dev|cute|ʃˈʊɹ! nˈoʊ pɹˈɑːbləm.
+cl4|1.0|client|plain|mˈeɪk ðə lˈoʊɡoʊ bˈɪɡɚ. bˌʌt ˈɔːlsoʊ... smˈɔːlɚ.
+cl5|1.0|client|happy|ænd tʃˈeɪndʒ ˈɛvɹɪθˌɪŋ. lˈɔːntʃ təmˈɑːɹoʊ!
+cl6|0.9|dev|angry|təmˈɑːɹoʊ?!
+cl7|1.15|dev|sad|dˈʌn... ˈɛvɹɪθˌɪŋ ɪz dˈʌn.
+cl8|1.05|client|sweet|ˈæktʃuːəli... lˈɛts ɡˌoʊ wɪð ðə fˈɜːst vˈɜːʒən.
+cl9|0.9|dev|panic|fˈɜːst vˈɜːʒən?!
