@@ -1,0 +1,9 @@
+fw1|0.95|dev|happy|hˈɑː hˈɑː hˈɑː! ðɪs pˈeɪdʒ ɪz sˈoʊ fˈʌni!
+fw2|1.05|dev|plain|fˈɑːloʊ? nˈæ... lˈeɪɾɚ.
+fw3|0.9|amma|angry|lˈeɪɾɚ?! nˈoʊ fˈɑːloʊ, nˈoʊ dˈɪnɚ!
+fw4|1.05|mgr|cold|nˈoʊ fˈɑːloʊ, nˈoʊ lˈiːv.
+fw5|1.0|rahul|happy|bɹˈoʊ, aɪ fˈɑːloʊd ɪn fˈaɪv mˈɪnɪts. ɹˈiəli!
+fw6|0.9|dad|angry|ɪn mˈaɪ tˈaɪm, wiː fˈɑːloʊd ˈɛvɹɪθˌɪŋ!
+fw7|0.9|dev|panic|oʊkˈeɪ oʊkˈeɪ! fˈɑːloʊɪŋ!
+fw8|1.05|amma|sweet|ɡˈʊd bˈɔɪ. nˈaʊ ʃˈɛɹ ɪt wɪð fˈaɪv fɹˈɛndz.
+fw9|1.1|dev|panic|fˈaɪv fɹˈɛndz?!
